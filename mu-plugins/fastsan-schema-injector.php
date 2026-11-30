@@ -2,9 +2,11 @@
 /**
  * Plugin Name: Fastsan — Schema Injector
  * Description: JSON-LD-schema per tjänstesida (Service) + BreadcrumbList + FAQPage. Kompletterar Organization/LocalBusiness som temat redan injicerar. Hooks: wp_head prio 99 (efter befintlig Organization). Inga exit/die-patterns (KK247-incident 2026-05-04). Avaktivering: radera filen från mu-plugins/, eller definiera FASTSAN_SCHEMA_DISABLED i wp-config.php.
- * Version: 1.9.1
+ * Version: 1.10.0
  * Author: Aibrick (C-instance)
  *
+ * v1.10.0 (2026-11-30, B, Johan 23:26 "korrigera"): Article.dateModified aldrig fore datePublished (guiden 172 hade 11:55 mot 12:06), och datumet
+ *   ur "Senast granskad" nar sidan visar det. Sidor med synligt "Senast granskad" far en WebPage-nod med samma dateModified. Schema = synlig text.
  * v1.9.1 (2026-11-27, B, Johan 12:11): sidor utan _fastsan_faqs far FAQPage ur fragorna i ramen fs-guide (details.fs-guide-fraga).
  * v1.9.0 (2026-11-27, B, Johan 12:01 "kör allt", plan G1-G3): inlagg. Article.author = Person #daniel nar inlaggets forfattare ar Daniels konto, description ur utdraget, citation ur guidens kallruta (.fs-guide-kallor), FAQPage ur guidens fragor (details.fs-guide-fraga). Schema = synlig text.
  * v1.8.1 (2026-11-26, B): baskursen har utfardare Corroventa Avfuktning AB (Johan 17:40 "Kor K4").
@@ -19,7 +21,7 @@
 if (!defined('ABSPATH')) { return; }
 if (defined('FASTSAN_SCHEMA_DISABLED') && FASTSAN_SCHEMA_DISABLED) { return; }
 if (defined('FASTSAN_SCHEMA_LOADED')) { return; }
-define('FASTSAN_SCHEMA_LOADED', '1.9.1');
+define('FASTSAN_SCHEMA_LOADED', '1.10.0');
 
 /**
  * Hämta service-data per slug.
@@ -215,6 +217,36 @@ function fastsan_schema_build_faq($post) {
 }
 
 /**
+ * v1.10.0 - Datumet som syns pa sidan ("Senast granskad 30 november 2026" i .fs-guide-granskad) som Y-m-d, annars ''.
+ */
+function fastsan_schema_granskad($post) {
+    if (!$post || empty($post->post_content)) return '';
+    if (!preg_match('/fs-guide-granskad"[^>]*>\s*Senast granskad (\d{1,2}) ([a-z]+) (\d{4})/', (string) $post->post_content, $m)) return '';
+    $manad = ['januari' => 1, 'februari' => 2, 'mars' => 3, 'april' => 4, 'maj' => 5, 'juni' => 6, 'juli' => 7,
+              'augusti' => 8, 'september' => 9, 'oktober' => 10, 'november' => 11, 'december' => 12];
+    $mn = isset($manad[$m[2]]) ? $manad[$m[2]] : 0;
+    if (!$mn || !checkdate($mn, (int) $m[1], (int) $m[3])) return '';
+    return sprintf('%04d-%02d-%02d', (int) $m[3], $mn, (int) $m[1]);
+}
+
+/**
+ * v1.10.0 - WebPage med dateModified for sidor som visar "Senast granskad". Utan synligt datum ingen nod.
+ */
+function fastsan_schema_build_webpage($post) {
+    $d = fastsan_schema_granskad($post);
+    if ('' === $d) return null;
+    $url = get_permalink($post);
+    return [
+        '@context'     => 'https://schema.org',
+        '@type'        => 'WebPage',
+        '@id'          => $url . '#webpage',
+        'url'          => $url,
+        'inLanguage'   => 'sv-SE',
+        'dateModified' => $d,
+    ];
+}
+
+/**
  * v1.7.0 (2026-11-23, QA-planen punkt 9): Article for blogginlagg. Mätt: /asbest-2025-nya-gransvardet/ hade bara
  * ProfessionalService. Rubrik, datum och bild finns synliga på sidan. Författare och utgivare pekar på
  * bolagets nod (#organization, __fs-seo-supp.php).
@@ -230,7 +262,7 @@ function fastsan_schema_build_article($post) {
         'mainEntityOfPage' => $url,
         'headline'         => wp_strip_all_tags(get_the_title($post)),
         'datePublished'    => get_post_time('c', false, $post),
-        'dateModified'     => get_post_modified_time('c', false, $post),
+        'dateModified'     => fastsan_schema_article_modified($post),
         'inLanguage'       => 'sv-SE',
         'author'           => ['@id' => $home . '#organization'],
         'publisher'        => ['@id' => $home . '#organization'],
@@ -260,6 +292,19 @@ function fastsan_schema_build_article($post) {
         if ($cit) $data['citation'] = $cit;
     }
     return $data;
+}
+
+/**
+ * v1.10.0 - dateModified for Article: synligt "Senast granskad" om det inte ligger fore publiceringsdagen, annars
+ * senaste andringen, men aldrig fore datePublished (ett inlagg som byggs som utkast och publiceras senare har
+ * post_modified fore post_date).
+ */
+function fastsan_schema_article_modified($post) {
+    $pub = (int) get_post_time('U', true, $post);
+    $g = fastsan_schema_granskad($post);
+    if ('' !== $g && $g >= get_post_time('Y-m-d', false, $post)) return $g;
+    $mod = (int) get_post_modified_time('U', true, $post);
+    return $mod > $pub ? get_post_modified_time('c', false, $post) : get_post_time('c', false, $post);
 }
 
 /**
@@ -355,6 +400,9 @@ add_action('wp_head', function () {
 
     $person = fastsan_schema_build_person($post);
     if ($person) fastsan_schema_output($person);
+
+    $webpage = fastsan_schema_build_webpage($post);
+    if ($webpage) fastsan_schema_output($webpage);
 }, 99);
 
 /**
