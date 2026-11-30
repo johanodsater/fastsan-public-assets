@@ -19,7 +19,7 @@
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"fs-guide-granskad"} -->
-<p class="fs-guide-granskad">Senast granskad 27 november 2026</p>
+<p class="fs-guide-granskad">Senast granskad 30 november 2026</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -39,6 +39,10 @@
 
 <!-- wp:list-item -->
 <li><strong>Provet avdunstar</strong> i en öppen burk. Det tas i en tät flaska med metanol.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Åtgärden beror på var föroreningen finns</strong>: schakt, porgasextraktion, luftinjektering eller kontrollerad självrening.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -165,8 +169,120 @@
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
+<!-- wp:heading {"anchor":"atgarder"} -->
+<h2 class="wp-block-heading" id="atgarder">Åtgärder vid förhöjda halter</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"fs-guide-ruta"} -->
+<div class="wp-block-group fs-guide-ruta"><!-- wp:paragraph {"className":"fs-guide-rubrikrad"} -->
+<p class="fs-guide-rubrikrad">Så väljs åtgärden</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Först utreds om marken är förorenad och om föroreningen ger oacceptabla risker för hälsa och miljö. Först därefter väljs en åtgärd. Åtgärdsmålen sätts tidigt: vad marken ska användas till efteråt och vilket skydd som behövs. Den som ansvarar för åtgärden tar fram målen och stämmer av dem med tillsynsmyndigheten. Valet väger in social, ekologisk och ekonomisk hållbarhet.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fs-guide-paragraf"} -->
+<p class="fs-guide-paragraf"><a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/avhjalpande-av-fororeningsskada/" target="_blank" rel="noreferrer noopener">Naturvårdsverket, Att välja efterbehandlingsåtgärd</a> · <a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/overgripande-atgardsmal/" target="_blank" rel="noreferrer noopener">Övergripande åtgärdsmål</a> · <a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/utgangspunkter-for-avhjalpande-av-fororenade-omraden/" target="_blank" rel="noreferrer noopener">Utgångspunkter för avhjälpande</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph -->
+<p>BTEX är flyktigt och bryts normalt lättare ned biologiskt än andra petroleumämnen. Var föroreningen finns, ovanför eller under grundvattenytan, avgör vilka metoder som går att använda.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"fs-guide-amnen"} -->
+<div class="wp-block-group fs-guide-amnen"><!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Schakt</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">Uppgrävning · avgränsad förorening</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ytlig och avgränsad förorening grävs bort och körs till en mottagningsanläggning. Schaktens stabilitet och arbetsmiljön är de stora frågorna, eftersom flyktiga ämnen som bensen avgår när jorden grävs upp. <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">Rapport 5637</a>, <a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/erfarenheter-fran-efterbehandling/" target="_blank" rel="noreferrer noopener">Naturvårdsverket</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Porgasextraktion</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">På plats · ovanför grundvattnet</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ett undertryck i marken ovanför grundvattnet drar ut flyktiga ämnen. Luften renas i kolfilter eller genom katalytisk förbränning. Metoden passar bensin och lösningsmedel och kräver jämn, genomsläpplig jord. Hög vattenhalt försvårar. <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">Rapport 5637</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Luftinjektering och biosparging</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">På plats · under grundvattnet</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Luft blåses in under grundvattenytan och driver ut flyktiga ämnen, som fångas med porgasextraktion. Med biosparging tillförs syret för att påskynda nedbrytningen. Metoden kräver jämn sandjord: skikt av silt eller lera hindrar luften. <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">Rapport 5637</a>, <a href="https://www.sgi.se/globalassets/publikationer/varia/pdf/sgi-v499-ver2.pdf" target="_blank" rel="noreferrer noopener">SGI Varia 499</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Kemisk oxidation</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">På plats eller uppgrävd jord</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ett oxidationsmedel, till exempel väteperoxid, ozon eller permanganat, tillsätts i marken eller blandas i uppgrävd jord och bryter ned organiska ämnen. När Naturvårdsverket sammanställde erfarenheterna 2006 var metoden inte etablerad i Sverige. <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">Rapport 5637</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Termisk behandling</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">På plats</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Marken värms så att föroreningen drivs av. Vid Norrköpings gasverk behandlades bensen och PAH termiskt på plats, den första sådana åtgärden i Sverige. <a href="https://www.naturvardsverket.se/amnesomraden/fororenade-omraden/utredning-och-efterbehandling-av-fororenade-omraden-ger-resultat/sanering-av-fororenade-omraden-skapar-nya-mojligheter/" target="_blank" rel="noreferrer noopener">Naturvårdsverket</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Kontrollerad naturlig självrening</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">På plats · övervakning</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Naturliga processer bryter ned föroreningen, och provtagning visar att den minskar eller är stabil. Fri produkt och högförorenad jord tas i regel bort först. Provtagningen pågår normalt i ett till tre år, och en alternativ åtgärd ska finnas om delmålen inte nås. Tillsynsmyndigheten beslutar om metoden passar. <a href="https://www.sgi.se/globalassets/publikationer/varia/pdf/sgi-v541-1.pdf" target="_blank" rel="noreferrer noopener">SGI Varia 541:1</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
 <!-- wp:paragraph {"className":"fs-guide-not"} -->
-<p class="fs-guide-not">Åtgärder kan vara schakt med mätning av ångor, porluftsextraktion, biologisk nedbrytning eller termisk behandling. Valet beror på var föroreningen finns och hur den är spridd. Fastsan levererar underlaget men säljer ingen sanering.</p>
+<p class="fs-guide-not"><strong>Erfarenhet:</strong> metoder på plats kräver en grundlig kartläggning. Naturvårdsverket gick igenom SPIMFAB:s saneringar av nedlagda bensinstationer 1994–2005. Mer än hälften av projekten på plats fick slutföras med schakt. De lyckade hade föregåtts av grundliga kartläggningar av förorening och mark (<a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">rapport 5637</a>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Fastsan sanerar inte och tar inte ställning i upphandlingen av saneringen. Vi levererar underlaget och vid behov en åtgärdsplan.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"fragor"} -->
@@ -199,7 +315,7 @@
 
 <!-- wp:details {"className":"fs-guide-fraga"} -->
 <details class="wp-block-details fs-guide-fraga"><summary>Hur saneras BTEX-förorenad mark?</summary><!-- wp:paragraph -->
-<p>Det beror på var föroreningen finns. Avgränsad ytlig förorening schaktas ofta bort. Djupare eller spridd förorening kan kräva porluftsextraktion eller biologisk nedbrytning.</p>
+<p>Det beror på var föroreningen finns. Avgränsad ytlig förorening schaktas ofta bort. Djupare eller spridd förorening kan behandlas på plats med porgasextraktion, luftinjektering eller kontrollerad naturlig självrening.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
@@ -271,11 +387,43 @@
 
 <!-- wp:list-item -->
 <li><a href="https://monographs.iarc.who.int/agents-classified-by-the-iarc/" target="_blank" rel="noreferrer noopener">Agents classified by the IARC Monographs</a>, IARC.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/avhjalpande-av-fororeningsskada/" target="_blank" rel="noreferrer noopener">Att välja efterbehandlingsåtgärd: avhjälpande av föroreningsskada</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/overgripande-atgardsmal/" target="_blank" rel="noreferrer noopener">Övergripande åtgärdsmål</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/utgangspunkter-for-avhjalpande-av-fororenade-omraden/" target="_blank" rel="noreferrer noopener">Utgångspunkter för avhjälpande av förorenade områden</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">Åtgärdslösningar – erfarenheter och tillgängliga metoder, rapport 5637 (2006)</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/erfarenheter-fran-efterbehandling/" target="_blank" rel="noreferrer noopener">Erfarenheter från efterbehandling</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/amnesomraden/fororenade-omraden/utredning-och-efterbehandling-av-fororenade-omraden-ger-resultat/sanering-av-fororenade-omraden-skapar-nya-mojligheter/" target="_blank" rel="noreferrer noopener">Sanering av förorenade områden skapar nya möjligheter</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.sgi.se/globalassets/publikationer/varia/pdf/sgi-v541-1.pdf" target="_blank" rel="noreferrer noopener">Naturlig självrening av petroleumförorenade markområden – vägledning, Varia 541:1 (2004)</a>, Statens geotekniska institut.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.sgi.se/globalassets/publikationer/varia/pdf/sgi-v499-ver2.pdf" target="_blank" rel="noreferrer noopener">Biologiska metoder för in situ-sanering av organiska markföroreningar, Varia 499 (2001)</a>, Statens geotekniska institut.</li>
 <!-- /wp:list-item --></ol>
 <!-- /wp:list -->
 
 <!-- wp:paragraph {"className":"fs-guide-not"} -->
-<p class="fs-guide-not">Alla källor lästa 27 november 2026.</p>
+<p class="fs-guide-not">Alla källor lästa 27 och 30 november 2026.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

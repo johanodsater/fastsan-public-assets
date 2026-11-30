@@ -19,7 +19,7 @@
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"fs-guide-granskad"} -->
-<p class="fs-guide-granskad">Senast granskad 27 november 2026</p>
+<p class="fs-guide-granskad">Senast granskad 30 november 2026</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -39,6 +39,10 @@
 
 <!-- wp:list-item -->
 <li><strong>Naturliga halter</strong> varierar med geologin och vägs in i bedömningen.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Metaller bryts inte ned</strong>: de schaktas bort, binds in eller tvättas ut.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -228,7 +232,123 @@
 <!-- /wp:list -->
 
 <!-- wp:paragraph {"className":"fs-guide-not"} -->
-<p class="fs-guide-not">Fältinstrument (XRF) kan användas för att snabbt hitta förhöjda områden, men resultaten påverkas av fukt och jordart och bekräftas med laboratorieanalys. Metaller bryts inte ned: de schaktas bort, binds in eller tvättas ut. Fastsan levererar underlaget men säljer ingen sanering.</p>
+<p class="fs-guide-not">Fältinstrument (XRF) kan användas för att snabbt hitta förhöjda områden, men resultaten påverkas av fukt och jordart och bekräftas med laboratorieanalys.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"anchor":"atgarder"} -->
+<h2 class="wp-block-heading" id="atgarder">Åtgärder vid förhöjda halter</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"fs-guide-ruta"} -->
+<div class="wp-block-group fs-guide-ruta"><!-- wp:paragraph {"className":"fs-guide-rubrikrad"} -->
+<p class="fs-guide-rubrikrad">Så väljs åtgärden</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Först utreds om marken är förorenad och om föroreningen ger oacceptabla risker för hälsa och miljö. Först därefter väljs en åtgärd. Åtgärdsmålen sätts tidigt: vad marken ska användas till efteråt och vilket skydd som behövs. Den som ansvarar för åtgärden tar fram målen och stämmer av dem med tillsynsmyndigheten. Valet väger in social, ekologisk och ekonomisk hållbarhet.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fs-guide-paragraf"} -->
+<p class="fs-guide-paragraf"><a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/avhjalpande-av-fororeningsskada/" target="_blank" rel="noreferrer noopener">Naturvårdsverket, Att välja efterbehandlingsåtgärd</a> · <a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/overgripande-atgardsmal/" target="_blank" rel="noreferrer noopener">Övergripande åtgärdsmål</a> · <a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/utgangspunkter-for-avhjalpande-av-fororenade-omraden/" target="_blank" rel="noreferrer noopener">Utgångspunkter för avhjälpande</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph -->
+<p>Metaller bryts inte ned. De schaktas bort, binds in eller tvättas ut. Naturvårdsverket vill komma bort från dagens schakt och deponi och ger bidrag till pilotprojekt som provar nya metoder i stor skala.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"fs-guide-amnen"} -->
+<div class="wp-block-group fs-guide-amnen"><!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Schakt och deponi</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">Uppgrävning · vanlig</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>En vanlig åtgärd i Sverige är att schakta bort jorden och köra den till deponi. Det flyttar stora mängder förorenad jord och kräver ersättningsmaterial, och föroreningen finns kvar i massorna. <a href="https://www.sgi.se/contentassets/56b7dd2a0d2f43b38cd40fd3c2646fcd/popularvetenskaplig-beskrivning_s-s.pdf" target="_blank" rel="noreferrer noopener">SGI</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Stabilisering och solidifiering</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">På plats eller uppgrävd jord</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Cement, kalk, aska eller andra bindemedel blandas i jorden. Stabilisering gör metallerna svårlösliga, och solidifiering innesluter dem i en fast kropp. Föroreningen finns kvar, så lakningen kontrolleras under lång tid. Lera och silt är svåra att behandla, och arsenik kan laka mer när pH stiger. <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5696-4.pdf" target="_blank" rel="noreferrer noopener">Rapport 5696</a>, <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">rapport 5637</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Stabilisering med aska och jarosit</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">På plats · utveckling</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ett SGI-finansierat projekt med Luleå tekniska universitet, AFRY och Skellefteå kommun provar bioaska i stället för cement vid Näsudden i Skellefteå. Där ligger metallerna i ett ytskikt upp till en decimeter tjockt, och mängden förorenad jord uppskattas till upp till 100 000 ton. Uppsala kommun provar att binda arsenik på plats med mineralet jarosit. <a href="https://www.sgi.se/contentassets/56b7dd2a0d2f43b38cd40fd3c2646fcd/popularvetenskaplig-beskrivning_s-s.pdf" target="_blank" rel="noreferrer noopener">SGI</a>, <a href="https://www.naturvardsverket.se/amnesomraden/fororenade-omraden/finansiering-for-efterbehandling-av-fororenade-omraden/bidrag-till-pilotprojekt-inom-fororenade-omraden/" target="_blank" rel="noreferrer noopener">Naturvårdsverket</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Jordtvätt</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">Uppgrävd jord · metaller</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Jorden tvättas, och den fina fraktionen där metallerna samlas skiljs av. Metoden passar mineraljord med låg organisk halt, under 20 procent. Tillsatser kan göra den behandlade jorden mer lättlakad. <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">Rapport 5637</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Växtsanering</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">På plats · långsam</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Växter tar upp metaller som bly, kadmium, nickel och koppar, eller binder dem i marken. I nordiskt klimat går det mycket långsamt, och behandlingen kan behöva pågå orimligt länge. <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">Rapport 5637</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"fs-guide-kort"} -->
+<div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Elektrokemisk behandling</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"fs-guide-etikett"} -->
+<p class="fs-guide-etikett">På plats · forskning</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ström genom järnelektroder i marken bildar järnföreningar som binder arsenik, och samtidigt bryts PAH ned. Metoden är provad i labb och fält vid Luleå tekniska universitet. Nästa steg är ett pilotförsök med Trafikverket och AFRY. <a href="https://www.ltu.se/aktuellt/nyheter/nyhetsarkiv/2026-01-12-eldriven-marksanering-kan-minska-miljogifter-i-jord-visar-ny-forskning-fran-lulea-tekniska-universitet" target="_blank" rel="noreferrer noopener">LTU 2026</a>, <a href="https://www.ltu.se/forskning/forskningsamnen/avfallsteknik/forskningsprojekt/forskning-inom-avfallsteknik/2026-04-30-pilotdemonstration-av-en-ny-in-situ-teknik-for-samtidig-nedbrytning-och-immobilisering-av-fororeningar-i-grundvatten-och-jord" target="_blank" rel="noreferrer noopener">pilotprojektet</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"fs-guide-not"} -->
+<p class="fs-guide-not"><strong>Erfarenhet:</strong> metoder på plats kräver en grundlig kartläggning. Naturvårdsverket gick igenom SPIMFAB:s saneringar av nedlagda bensinstationer 1994–2005. Mer än hälften av projekten på plats fick slutföras med schakt. De lyckade hade föregåtts av grundliga kartläggningar av förorening och mark (<a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">rapport 5637</a>).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Fastsan sanerar inte och tar inte ställning i upphandlingen av saneringen. Vi levererar underlaget och vid behov en åtgärdsplan.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"fragor"} -->
@@ -261,7 +381,7 @@
 
 <!-- wp:details {"className":"fs-guide-fraga"} -->
 <details class="wp-block-details fs-guide-fraga"><summary>Måste metallförorenad jord alltid schaktas bort?</summary><!-- wp:paragraph -->
-<p>Nej. Det beror på halter, djup, markanvändning, spridningsrisk och bakgrundshalter. Ibland räcker en platsspecifik riskbedömning eller kontrollerad hantering.</p>
+<p>Nej. Det beror på halter, djup, markanvändning, spridningsrisk och bakgrundshalter. Ibland räcker en platsspecifik riskbedömning eller kontrollerad hantering. Metallerna kan också bindas in på plats genom stabilisering.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
@@ -333,11 +453,47 @@
 
 <!-- wp:list-item -->
 <li><a href="https://monographs.iarc.who.int/agents-classified-by-the-iarc/" target="_blank" rel="noreferrer noopener">Agents classified by the IARC Monographs</a>, IARC.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/avhjalpande-av-fororeningsskada/" target="_blank" rel="noreferrer noopener">Att välja efterbehandlingsåtgärd: avhjälpande av föroreningsskada</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/overgripande-atgardsmal/" target="_blank" rel="noreferrer noopener">Övergripande åtgärdsmål</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/vagledning-och-stod/fororenade-omraden/att-valja-efterbehandlingsatgard/utgangspunkter-for-avhjalpande-av-fororenade-omraden/" target="_blank" rel="noreferrer noopener">Utgångspunkter för avhjälpande av förorenade områden</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">Åtgärdslösningar – erfarenheter och tillgängliga metoder, rapport 5637 (2006)</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5696-4.pdf" target="_blank" rel="noreferrer noopener">Stabilisering och solidifiering av förorenad jord och muddermassor, rapport 5696 (2007)</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.naturvardsverket.se/amnesomraden/fororenade-omraden/finansiering-for-efterbehandling-av-fororenade-omraden/bidrag-till-pilotprojekt-inom-fororenade-omraden/" target="_blank" rel="noreferrer noopener">Bidrag till pilotprojekt för åtgärder av förorenade områden</a>, Naturvårdsverket.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.sgi.se/contentassets/56b7dd2a0d2f43b38cd40fd3c2646fcd/popularvetenskaplig-beskrivning_s-s.pdf" target="_blank" rel="noreferrer noopener">Stabilisering och solidifiering (S/S) av metallförorenad jord med bioaska (TUFFO)</a>, Statens geotekniska institut.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.ltu.se/aktuellt/nyheter/nyhetsarkiv/2026-01-12-eldriven-marksanering-kan-minska-miljogifter-i-jord-visar-ny-forskning-fran-lulea-tekniska-universitet" target="_blank" rel="noreferrer noopener">Eldriven marksanering kan minska miljögifter i jord (12 januari 2026)</a>, Luleå tekniska universitet.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://www.ltu.se/forskning/forskningsamnen/avfallsteknik/forskningsprojekt/forskning-inom-avfallsteknik/2026-04-30-pilotdemonstration-av-en-ny-in-situ-teknik-for-samtidig-nedbrytning-och-immobilisering-av-fororeningar-i-grundvatten-och-jord" target="_blank" rel="noreferrer noopener">Pilotdemonstration av en ny in situ-teknik för samtidig nedbrytning och immobilisering</a>, Luleå tekniska universitet.</li>
 <!-- /wp:list-item --></ol>
 <!-- /wp:list -->
 
 <!-- wp:paragraph {"className":"fs-guide-not"} -->
-<p class="fs-guide-not">Alla källor lästa 27 november 2026.</p>
+<p class="fs-guide-not">Alla källor lästa 27 och 30 november 2026.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
