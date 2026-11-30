@@ -268,7 +268,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>En vanlig åtgärd i Sverige är att schakta bort jorden och köra den till deponi. Det flyttar stora mängder förorenad jord och kräver ersättningsmaterial, och föroreningen finns kvar i massorna. <a href="https://www.sgi.se/contentassets/56b7dd2a0d2f43b38cd40fd3c2646fcd/popularvetenskaplig-beskrivning_s-s.pdf" target="_blank" rel="noreferrer noopener">SGI</a></p>
+<p>En vanlig åtgärd i Sverige är att schakta bort jorden och frakta den till en deponi. Metallerna bryts inte ned och finns kvar i massorna. <a href="https://www.ltu.se/forskning/creaternity---hallbara-material-i-en-uppkopplad-och-cirkular-ekonomi/forskningsprojekt/forskningsprojekt/2023-11-01-stabilisering-och-solidifiering-s-s-av-metallfororenad-jord-med-aska" target="_blank" rel="noreferrer noopener">LTU</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -296,7 +296,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Ett SGI-finansierat projekt med Luleå tekniska universitet, AFRY och Skellefteå kommun provar bioaska i stället för cement vid Näsudden i Skellefteå. Där ligger metallerna i ett ytskikt upp till en decimeter tjockt, och mängden förorenad jord uppskattas till upp till 100 000 ton. Uppsala kommun provar att binda arsenik på plats med mineralet jarosit. <a href="https://www.sgi.se/contentassets/56b7dd2a0d2f43b38cd40fd3c2646fcd/popularvetenskaplig-beskrivning_s-s.pdf" target="_blank" rel="noreferrer noopener">SGI</a>, <a href="https://www.naturvardsverket.se/amnesomraden/fororenade-omraden/finansiering-for-efterbehandling-av-fororenade-omraden/bidrag-till-pilotprojekt-inom-fororenade-omraden/" target="_blank" rel="noreferrer noopener">Naturvårdsverket</a></p>
+<p>Luleå tekniska universitet, AFRY och Skellefteå kommun provar flygaska som alternativ till cement vid Näsudden i Skellefteå, med pengar från SGI. Där ligger metallerna i ett ytskikt upp till en decimeter tjockt, och mängden förorenad jord uppskattas till upp till 100 000 ton. Uppsala kommun provar att binda arsenik på plats med mineralet jarosit. <a href="https://www.ltu.se/forskning/creaternity---hallbara-material-i-en-uppkopplad-och-cirkular-ekonomi/forskningsprojekt/forskningsprojekt/2023-11-01-stabilisering-och-solidifiering-s-s-av-metallfororenad-jord-med-aska" target="_blank" rel="noreferrer noopener">LTU</a>, <a href="https://www.naturvardsverket.se/amnesomraden/fororenade-omraden/finansiering-for-efterbehandling-av-fororenade-omraden/bidrag-till-pilotprojekt-inom-fororenade-omraden/" target="_blank" rel="noreferrer noopener">Naturvårdsverket</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -480,7 +480,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="https://www.sgi.se/contentassets/56b7dd2a0d2f43b38cd40fd3c2646fcd/popularvetenskaplig-beskrivning_s-s.pdf" target="_blank" rel="noreferrer noopener">Stabilisering och solidifiering (S/S) av metallförorenad jord med bioaska (TUFFO)</a>, Statens geotekniska institut.</li>
+<li><a href="https://www.ltu.se/forskning/creaternity---hallbara-material-i-en-uppkopplad-och-cirkular-ekonomi/forskningsprojekt/forskningsprojekt/2023-11-01-stabilisering-och-solidifiering-s-s-av-metallfororenad-jord-med-aska" target="_blank" rel="noreferrer noopener">Stabilisering och solidifiering (S/S) av metallförorenad jord med aska</a>, Luleå tekniska universitet.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

@@ -42,7 +42,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Åtgärden beror på var föroreningen finns</strong>: schakt, porgasextraktion, luftinjektering eller kontrollerad självrening.</li>
+<li><strong>Åtgärden beror på var föroreningen finns</strong>: schakt, porgasextraktion, luftinjektering eller övervakad självrening.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -188,7 +188,7 @@
 <!-- /wp:group -->
 
 <!-- wp:paragraph -->
-<p>BTEX är flyktigt och bryts normalt lättare ned biologiskt än andra petroleumämnen. Var föroreningen finns, ovanför eller under grundvattenytan, avgör vilka metoder som går att använda.</p>
+<p>BTEX är flyktigt. Var föroreningen finns, ovanför eller under grundvattenytan, avgör vilka metoder som går att använda.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"fs-guide-amnen"} -->
@@ -230,7 +230,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Luft blåses in under grundvattenytan och driver ut flyktiga ämnen, som fångas med porgasextraktion. Med biosparging tillförs syret för att påskynda nedbrytningen. Metoden kräver jämn sandjord: skikt av silt eller lera hindrar luften. <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">Rapport 5637</a>, <a href="https://www.sgi.se/globalassets/publikationer/varia/pdf/sgi-v499-ver2.pdf" target="_blank" rel="noreferrer noopener">SGI Varia 499</a></p>
+<p>Luft blåses in under grundvattenytan och driver ut flyktiga ämnen, som fångas med porgasextraktion. Med biosparging tillförs syret för att påskynda nedbrytningen. Metoden kräver jämn sandjord: skikt av silt eller lera hindrar luften. <a href="https://www.naturvardsverket.se/globalassets/media/publikationer-pdf/ovriga-pub/hallbar-sanering/atgardslosningar/620-5637-9.pdf" target="_blank" rel="noreferrer noopener">Rapport 5637</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -264,7 +264,7 @@
 
 <!-- wp:group {"className":"fs-guide-kort"} -->
 <div class="wp-block-group fs-guide-kort"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Kontrollerad naturlig självrening</h3>
+<h3 class="wp-block-heading">Övervakad naturlig självrening</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"fs-guide-etikett"} -->
@@ -272,7 +272,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Naturliga processer bryter ned föroreningen, och provtagning visar att den minskar eller är stabil. Fri produkt och högförorenad jord tas i regel bort först. Provtagningen pågår normalt i ett till tre år, och en alternativ åtgärd ska finnas om delmålen inte nås. Tillsynsmyndigheten beslutar om metoden passar. <a href="https://www.sgi.se/globalassets/publikationer/varia/pdf/sgi-v541-1.pdf" target="_blank" rel="noreferrer noopener">SGI Varia 541:1</a></p>
+<p>Naturliga processer bryter ned föroreningen, och grundvattnet provtas återkommande tills åtgärdsmålen är nådda. Metoden används oftast efter att merparten av källan har tagits bort, och den kan pågå i flera år. Tillsynsmyndigheten ska godkänna övervakningsprogrammet, som säger vad som görs om nedbrytningen avtar. <a href="https://fororenadeomraden.se/atgardsportalen/mark/in-situ/overvakad-naturlig-sjalvrening-fordjupning/" target="_blank" rel="noreferrer noopener">Åtgärdsportalen</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -315,7 +315,7 @@
 
 <!-- wp:details {"className":"fs-guide-fraga"} -->
 <details class="wp-block-details fs-guide-fraga"><summary>Hur saneras BTEX-förorenad mark?</summary><!-- wp:paragraph -->
-<p>Det beror på var föroreningen finns. Avgränsad ytlig förorening schaktas ofta bort. Djupare eller spridd förorening kan behandlas på plats med porgasextraktion, luftinjektering eller kontrollerad naturlig självrening.</p>
+<p>Det beror på var föroreningen finns. Avgränsad ytlig förorening schaktas ofta bort. Djupare eller spridd förorening kan behandlas på plats med porgasextraktion, luftinjektering eller övervakad naturlig självrening.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
@@ -414,11 +414,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="https://www.sgi.se/globalassets/publikationer/varia/pdf/sgi-v541-1.pdf" target="_blank" rel="noreferrer noopener">Naturlig självrening av petroleumförorenade markområden – vägledning, Varia 541:1 (2004)</a>, Statens geotekniska institut.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="https://www.sgi.se/globalassets/publikationer/varia/pdf/sgi-v499-ver2.pdf" target="_blank" rel="noreferrer noopener">Biologiska metoder för in situ-sanering av organiska markföroreningar, Varia 499 (2001)</a>, Statens geotekniska institut.</li>
+<li><a href="https://fororenadeomraden.se/atgardsportalen/mark/in-situ/overvakad-naturlig-sjalvrening-fordjupning/" target="_blank" rel="noreferrer noopener">Övervakad naturlig självrening – fördjupning (Åtgärdsportalen)</a>, Svenska Geotekniska Föreningen.</li>
 <!-- /wp:list-item --></ol>
 <!-- /wp:list -->
 
