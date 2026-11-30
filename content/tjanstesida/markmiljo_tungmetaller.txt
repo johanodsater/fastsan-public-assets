@@ -82,54 +82,12 @@
 <!-- /wp:list -->
 
 <!-- wp:heading {"anchor":"lagen"} -->
-<h2 class="wp-block-heading" id="lagen">Naturvårdsverkets riktvärden</h2>
+<h2 class="wp-block-heading" id="lagen">Vilka riktvärden gäller för metaller i mark?</h2>
 <!-- /wp:heading -->
 
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li><strong>Arsenik</strong>: KM 10, MKM 25</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Bly</strong>: KM 50, MKM 180</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Kadmium</strong>: KM 0,7, MKM 2,5</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Kobolt</strong>: KM 15, MKM 35</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Koppar</strong>: KM 80, MKM 200</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Krom totalt</strong>: KM 80, MKM 150</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Krom(VI)</strong>: KM 2, MKM 8</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Kvicksilver</strong>: KM 0,25, MKM 2,5</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Nickel</strong>: KM 40, MKM 120</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Vanadin</strong>: KM 100, MKM 200</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Zink</strong>: KM 250, MKM 500</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
+<!-- wp:table {"hasFixedLayout":false,"className":"fs-guide-tabell"} -->
+<figure class="wp-block-table fs-guide-tabell"><table><thead><tr><th>Metall</th><th>KM</th><th>MKM</th></tr></thead><tbody><tr><td>Arsenik</td><td>10</td><td>25</td></tr><tr><td>Bly</td><td>50</td><td>180</td></tr><tr><td>Kadmium</td><td>0,7</td><td>2,5</td></tr><tr><td>Kobolt</td><td>15</td><td>35</td></tr><tr><td>Koppar</td><td>80</td><td>200</td></tr><tr><td>Krom totalt</td><td>80</td><td>150</td></tr><tr><td>Krom(VI)</td><td>2</td><td>8</td></tr><tr><td>Kvicksilver</td><td>0,25</td><td>2,5</td></tr><tr><td>Nickel</td><td>40</td><td>120</td></tr><tr><td>Vanadin</td><td>100</td><td>200</td></tr><tr><td>Zink</td><td>250</td><td>500</td></tr></tbody></table><figcaption class="wp-element-caption">Generella riktvärden i mg/kg TS. Källa: <a href="https://www.naturvardsverket.se/4a3dbd/globalassets/vagledning/fororenade-omraden/riktvarden/generella-riktvarden-for-fororenad-mark-2025.pdf" target="_blank" rel="noreferrer noopener">Naturvårdsverket 2025 (version 2.3)</a>.</figcaption></figure>
+<!-- /wp:table -->
 
 <!-- wp:group {"className":"fs-guide-krav"} -->
 <div class="wp-block-group fs-guide-krav"><!-- wp:paragraph {"className":"fs-guide-rubrikrad"} -->
@@ -137,7 +95,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Värdena ovan är Naturvårdsverkets generella riktvärden. Riktvärdena för bly ändrades 2022, och för kadmium och MKM för krom(VI) i augusti 2025. KM gäller känslig markanvändning som bostäder och förskolor, MKM mindre känslig som industri och kontor. De är inte juridiska gränsvärden.</p>
+<p>Värdena i tabellen är Naturvårdsverkets generella riktvärden. Riktvärdena för bly ändrades 2022, och för kadmium och MKM för krom(VI) i augusti 2025. KM gäller känslig markanvändning som bostäder och förskolor, MKM mindre känslig som industri och kontor. De är inte juridiska gränsvärden.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fs-guide-paragraf"} -->
@@ -150,7 +108,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"bakgrund"} -->
-<h2 class="wp-block-heading" id="bakgrund">Naturliga halter</h2>
+<h2 class="wp-block-heading" id="bakgrund">Kan halterna vara naturliga?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -184,7 +142,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"cca"} -->
-<h2 class="wp-block-heading" id="cca">Impregnerat trä med koppar, krom och arsenik</h2>
+<h2 class="wp-block-heading" id="cca">Vad gäller för impregnerat trä med koppar, krom och arsenik?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -206,7 +164,7 @@
 <!-- /wp:list -->
 
 <!-- wp:heading {"anchor":"sa-gar-det-till"} -->
-<h2 class="wp-block-heading" id="sa-gar-det-till">Så går det till</h2>
+<h2 class="wp-block-heading" id="sa-gar-det-till">Hur går en metallanalys till?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:list {"ordered":true,"className":"fs-guide-steg"} -->
@@ -236,7 +194,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"atgarder"} -->
-<h2 class="wp-block-heading" id="atgarder">Åtgärder vid förhöjda halter</h2>
+<h2 class="wp-block-heading" id="atgarder">Vilka åtgärder finns vid förhöjda halter?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"className":"fs-guide-ruta"} -->

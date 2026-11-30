@@ -90,16 +90,20 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"lagen"} -->
-<h2 class="wp-block-heading" id="lagen">Riktvärden för BTEX i jord</h2>
+<h2 class="wp-block-heading" id="lagen">Vilka riktvärden gäller för BTEX i jord?</h2>
 <!-- /wp:heading -->
+
+<!-- wp:table {"hasFixedLayout":false,"className":"fs-guide-tabell"} -->
+<figure class="wp-block-table fs-guide-tabell"><table><thead><tr><th>Ämne</th><th>KM</th><th>MKM</th></tr></thead><tbody><tr><td>Bensen</td><td>0,012</td><td>0,04</td></tr><tr><td>Toluen</td><td>10</td><td>40</td></tr><tr><td>Etylbensen</td><td>10</td><td>50</td></tr><tr><td>Xylen</td><td>10</td><td>50</td></tr></tbody></table><figcaption class="wp-element-caption">Generella riktvärden i mg/kg TS. Källa: <a href="https://www.naturvardsverket.se/4a3dbd/globalassets/vagledning/fororenade-omraden/riktvarden/generella-riktvarden-for-fororenad-mark-2025.pdf" target="_blank" rel="noreferrer noopener">Naturvårdsverket 2025 (version 2.3)</a>.</figcaption></figure>
+<!-- /wp:table -->
 
 <!-- wp:group {"className":"fs-guide-krav"} -->
 <div class="wp-block-group fs-guide-krav"><!-- wp:paragraph {"className":"fs-guide-rubrikrad"} -->
-<p class="fs-guide-rubrikrad">Naturvårdsverkets generella riktvärden (mg/kg TS)</p>
+<p class="fs-guide-rubrikrad">KM och MKM</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Bensen: KM 0,012, MKM 0,04. Toluen: KM 10, MKM 40. Etylbensen: KM 10, MKM 50. Xylen: KM 10, MKM 50. KM gäller känslig markanvändning som bostäder och förskolor, MKM mindre känslig som industri och kontor.</p>
+<p>KM gäller känslig markanvändning som bostäder och förskolor. MKM gäller mindre känslig markanvändning som industri och kontor.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fs-guide-paragraf"} -->
@@ -122,7 +126,7 @@
 <!-- /wp:group -->
 
 <!-- wp:heading {"anchor":"sa-gar-det-till"} -->
-<h2 class="wp-block-heading" id="sa-gar-det-till">Så tas provet</h2>
+<h2 class="wp-block-heading" id="sa-gar-det-till">Hur tas ett BTEX-prov?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:list {"ordered":true,"className":"fs-guide-steg"} -->
@@ -152,7 +156,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"analyser"} -->
-<h2 class="wp-block-heading" id="analyser">BTEX, petroleum och PAH</h2>
+<h2 class="wp-block-heading" id="analyser">När behövs andra analyser än BTEX?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:list -->
@@ -170,7 +174,7 @@
 <!-- /wp:list -->
 
 <!-- wp:heading {"anchor":"atgarder"} -->
-<h2 class="wp-block-heading" id="atgarder">Åtgärder vid förhöjda halter</h2>
+<h2 class="wp-block-heading" id="atgarder">Vilka åtgärder finns vid förhöjda halter?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"className":"fs-guide-ruta"} -->

@@ -4,6 +4,7 @@
  * Bara temats färger, typsnitt och avstånd (theme.json). Mobilen först. Samma formspråk som /kompetens/:
  * ljus panel med sandstenslinje, kapitelnummer, stämplar och tidslinje.
  * 1.0 B 2026-11-27, Johan 11:43 "vart är inramning bakgrund det lilla extra".
+ * 1.4 B 2026-11-30: tabeller (fs-guide-tabell) för riktvärden, Johan 23:26 "korrigera".
  * 1.3 B 2026-11-27: listsidan /insikter/ (fs-insikt-*, fs-guide--bred), Johan 14:24.
  * 1.2 B 2026-11-27: tjänstesidor (/miljoinventering/) i samma form, Johan 12:11.
  * 1.1 B 2026-11-27: tidslinjen lodrät (fem spalter bröt ord), luft efter kapitelrubrik och före etikettrader.
@@ -147,6 +148,36 @@
 	letter-spacing: 0.12em;
 	font-variant-numeric: tabular-nums;
 	color: var(--wp--preset--color--accent-text);
+}
+
+/* Tabeller: riktvärden (1.4). Siffrorna högerställda i egna kolumner. */
+.fs-guide .fs-guide-tabell { margin-inline: 0; overflow-x: auto; }
+.fs-guide .fs-guide-tabell table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.fs-guide .fs-guide-tabell thead { border-bottom: 0; }
+.fs-guide .fs-guide-tabell th,
+.fs-guide .fs-guide-tabell td {
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--accent-soft);
+	padding: 0.55em 0.75em;
+	text-align: left;
+	vertical-align: top;
+}
+.fs-guide .fs-guide-tabell th + th,
+.fs-guide .fs-guide-tabell td + td { text-align: right; white-space: nowrap; }
+.fs-guide .fs-guide-tabell thead th {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--xs);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--accent-text);
+	border-bottom: 2px solid var(--wp--preset--color--primary);
+}
+.fs-guide .fs-guide-tabell tbody tr:nth-child(even) { background: var(--wp--preset--color--base-muted); }
+.fs-guide .fs-guide-tabell figcaption {
+	font-size: var(--wp--preset--font-size--xs);
+	text-align: left;
+	margin-block-start: 0.5em;
 }
 
 /* Rutor: krav och fakta */

@@ -78,7 +78,7 @@
 <!-- /wp:list -->
 
 <!-- wp:heading {"anchor":"grupper"} -->
-<h2 class="wp-block-heading" id="grupper">PAH-16 i tre grupper</h2>
+<h2 class="wp-block-heading" id="grupper">Vilka ämnen ingår i PAH-16?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -103,13 +103,17 @@
 <h2 class="wp-block-heading" id="lagen">Riktvärden för PAH i jord</h2>
 <!-- /wp:heading -->
 
+<!-- wp:table {"hasFixedLayout":false,"className":"fs-guide-tabell"} -->
+<figure class="wp-block-table fs-guide-tabell"><table><thead><tr><th>Grupp</th><th>KM</th><th>MKM</th></tr></thead><tbody><tr><td>PAH-L</td><td>3</td><td>15</td></tr><tr><td>PAH-M</td><td>3,5</td><td>20</td></tr><tr><td>PAH-H</td><td>1</td><td>10</td></tr></tbody></table><figcaption class="wp-element-caption">Generella riktvärden i mg/kg TS. Källa: <a href="https://www.naturvardsverket.se/4a3dbd/globalassets/vagledning/fororenade-omraden/riktvarden/generella-riktvarden-for-fororenad-mark-2025.pdf" target="_blank" rel="noreferrer noopener">Naturvårdsverket 2025 (version 2.3)</a>.</figcaption></figure>
+<!-- /wp:table -->
+
 <!-- wp:group {"className":"fs-guide-krav"} -->
 <div class="wp-block-group fs-guide-krav"><!-- wp:paragraph {"className":"fs-guide-rubrikrad"} -->
-<p class="fs-guide-rubrikrad">Naturvårdsverkets generella riktvärden (mg/kg TS)</p>
+<p class="fs-guide-rubrikrad">KM och MKM</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>PAH-L: KM 3, MKM 15. PAH-M: KM 3,5, MKM 20. PAH-H: KM 1, MKM 10. KM gäller känslig markanvändning som bostäder, skolor och förskolor, MKM mindre känslig markanvändning som industri och kontor.</p>
+<p>KM gäller känslig markanvändning som bostäder, skolor och förskolor. MKM gäller mindre känslig markanvändning som industri och kontor.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fs-guide-paragraf"} -->
@@ -136,7 +140,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"anchor":"kallor-pah"} -->
-<h2 class="wp-block-heading" id="kallor-pah">Vanliga källor till PAH</h2>
+<h2 class="wp-block-heading" id="kallor-pah">Var kommer PAH i marken ifrån?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"className":"fs-guide-amnen"} -->
@@ -198,7 +202,7 @@
 <!-- /wp:group -->
 
 <!-- wp:heading {"anchor":"sa-gar-det-till"} -->
-<h2 class="wp-block-heading" id="sa-gar-det-till">Så går det till</h2>
+<h2 class="wp-block-heading" id="sa-gar-det-till">Hur går en PAH-analys till?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:list {"ordered":true,"className":"fs-guide-steg"} -->
@@ -224,7 +228,7 @@
 <!-- /wp:list -->
 
 <!-- wp:heading {"anchor":"atgarder"} -->
-<h2 class="wp-block-heading" id="atgarder">Åtgärder vid förhöjda halter</h2>
+<h2 class="wp-block-heading" id="atgarder">Vilka åtgärder finns vid förhöjda halter?</h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"className":"fs-guide-ruta"} -->
