@@ -2,9 +2,10 @@
 /**
  * Plugin Name: Fastsan — Schema Injector
  * Description: JSON-LD-schema per tjänstesida (Service) + BreadcrumbList + FAQPage. Kompletterar Organization/LocalBusiness som temat redan injicerar. Hooks: wp_head prio 99 (efter befintlig Organization). Inga exit/die-patterns (KK247-incident 2026-05-04). Avaktivering: radera filen från mu-plugins/, eller definiera FASTSAN_SCHEMA_DISABLED i wp-config.php.
- * Version: 1.10.0
+ * Version: 1.10.1
  * Author: Aibrick (C-instance)
  *
+ * v1.10.1 (2026-11-30, B): synligt datum samma dag som publiceringen ger publiceringstiden (ett datum utan klockslag lases som 00:00).
  * v1.10.0 (2026-11-30, B, Johan 23:26 "korrigera"): Article.dateModified aldrig fore datePublished (guiden 172 hade 11:55 mot 12:06), och datumet
  *   ur "Senast granskad" nar sidan visar det. Sidor med synligt "Senast granskad" far en WebPage-nod med samma dateModified. Schema = synlig text.
  * v1.9.1 (2026-11-27, B, Johan 12:11): sidor utan _fastsan_faqs far FAQPage ur fragorna i ramen fs-guide (details.fs-guide-fraga).
@@ -21,7 +22,7 @@
 if (!defined('ABSPATH')) { return; }
 if (defined('FASTSAN_SCHEMA_DISABLED') && FASTSAN_SCHEMA_DISABLED) { return; }
 if (defined('FASTSAN_SCHEMA_LOADED')) { return; }
-define('FASTSAN_SCHEMA_LOADED', '1.10.0');
+define('FASTSAN_SCHEMA_LOADED', '1.10.1');
 
 /**
  * Hämta service-data per slug.
@@ -302,7 +303,9 @@ function fastsan_schema_build_article($post) {
 function fastsan_schema_article_modified($post) {
     $pub = (int) get_post_time('U', true, $post);
     $g = fastsan_schema_granskad($post);
-    if ('' !== $g && $g >= get_post_time('Y-m-d', false, $post)) return $g;
+    $pubdag = get_post_time('Y-m-d', false, $post);
+    if ('' !== $g && $g > $pubdag) return $g;
+    if ('' !== $g && $g === $pubdag) return get_post_time('c', false, $post);
     $mod = (int) get_post_modified_time('U', true, $post);
     return $mod > $pub ? get_post_modified_time('c', false, $post) : get_post_time('c', false, $post);
 }
