@@ -152,7 +152,7 @@
 
 /* Tabeller: riktvärden (1.4). Siffrorna högerställda i egna kolumner. */
 .fs-guide .fs-guide-tabell { margin-inline: 0; overflow-x: auto; }
-.fs-guide .fs-guide-tabell table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.fs-guide .fs-guide-tabell table { width: 100%; border-collapse: collapse; }
 .fs-guide .fs-guide-tabell thead { border-bottom: 0; }
 .fs-guide .fs-guide-tabell th,
 .fs-guide .fs-guide-tabell td {
@@ -163,7 +163,7 @@
 	vertical-align: top;
 }
 .fs-guide .fs-guide-tabell th + th,
-.fs-guide .fs-guide-tabell td + td { text-align: right; white-space: nowrap; }
+.fs-guide .fs-guide-tabell td + td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fs-guide .fs-guide-tabell thead th {
 	font-family: var(--wp--preset--font-family--display);
 	font-size: var(--wp--preset--font-size--xs);
