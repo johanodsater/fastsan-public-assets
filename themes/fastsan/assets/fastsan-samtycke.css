@@ -1,14 +1,14 @@
 /*
  * Fastsan: kakrutan (CookieYes) i Fastsans form.
  * Lager L1.5 (anpassningslager): ett externt tillägg följer sajtens tokens. Inga hex-värden, ingen egen clamp().
- * Version 0.1.4 (utkast, B 2026-12-01, ägarorder Johan 13:59 "utkast bannerutseende").
+ * Version 1.0.0 (B 2026-12-01). Utkast på ägarorder Johan 13:59 "utkast bannerutseende", byte 14:30 "kör byte".
  * 0.1.1: placeringen styrs av mu-plugins/aib-consent-gate.php (centrerad och blockerande), regeln här togs bort.
  *        Texten får ingen egen rullningslist på telefon.
  * 0.1.2: Acceptera alla till vänster, Avvisa alla till höger (Johan 2026-12-01 14:17 "Acceptera alla ska vara till vänster det är standard").
  * 0.1.3: Acceptera alla överst över hela bredden, Anpassa och Avvisa alla som två mindre knappar under (Johan 14:23).
  * 0.1.4: Anpassa och Avvisa alla i rutan har samma grå färg (Johan 14:27 "dom nedre knapparna ska båda vara samma färg dvs gråa").
  * Avvisa alla och Acceptera alla har kvar samma utseende i inställningarna.
- * Laddas bara bakom förhandsnyckeln i mu-plugins/fastsan-samtycke-stil.php tills Johan säger "kör byte".
+ * Laddas för alla besökare av mu-plugins/fastsan-samtycke-stil.php sedan bytet 2026-12-01.
  * CookieYes skriver färger direkt på knapparna (style-attribut), därför !important på färgerna.
  */
 
