@@ -1,0 +1,189 @@
+/*
+ * Fastsan: kakrutan (CookieYes) i Fastsans form.
+ * Lager L1.5 (anpassningslager): ett externt tillägg följer sajtens tokens. Inga hex-värden, ingen egen clamp().
+ * Version 0.1.0 (utkast, B 2026-12-01, ägarorder Johan 13:59 "utkast bannerutseende").
+ * Laddas bara bakom förhandsnyckeln i mu-plugins/fastsan-samtycke-stil.php tills Johan säger "kör byte".
+ * CookieYes skriver färger direkt på knapparna (style-attribut), därför !important på färgerna.
+ * Avvisa alla och Acceptera alla har samma utseende: att avvisa ska vara lika lätt som att godkänna.
+ */
+
+/* Rutan */
+.cky-consent-container.cky-box-bottom-left,
+.cky-consent-container.cky-box-bottom-right,
+.cky-consent-container {
+	width: min(27.5rem, calc(100vw - 2rem)) !important;
+	left: var(--wp--preset--spacing--40) !important;
+	right: auto !important;
+	bottom: var(--wp--preset--spacing--40) !important;
+	transform: none !important;
+}
+
+.cky-consent-container .cky-consent-bar {
+	background: var(--wp--preset--color--base) !important;
+	border: 1px solid var(--wp--preset--color--border) !important;
+	border-radius: var(--wp--custom--radius--mid) !important;
+	box-shadow: var(--wp--custom--shadow--lg) !important;
+	padding: var(--wp--preset--spacing--40) !important;
+	font-family: var(--wp--preset--font-family--body) !important;
+}
+
+.cky-consent-container .cky-title {
+	font-family: var(--wp--preset--font-family--display) !important;
+	font-size: var(--wp--preset--font-size--x-large) !important;
+	font-weight: 700 !important;
+	line-height: 1.25 !important;
+	color: var(--wp--preset--color--primary) !important;
+	margin: 0 0 var(--wp--preset--spacing--20) !important;
+}
+
+.cky-consent-container .cky-notice-des,
+.cky-consent-container .cky-notice-des p {
+	font-size: var(--wp--preset--font-size--small) !important;
+	line-height: 1.55 !important;
+	color: var(--wp--preset--color--secondary-text) !important;
+}
+
+/* Knapparna: Avvisa och Acceptera bredvid varandra, Anpassa på egen rad under */
+.cky-consent-container .cky-notice-btn-wrapper {
+	display: grid !important;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--wp--preset--spacing--20) !important;
+	margin-top: var(--wp--preset--spacing--30) !important;
+}
+
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-reject { order: 1; }
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-accept { order: 2; }
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-customize { order: 3; grid-column: 1 / -1; }
+
+.cky-consent-container .cky-btn,
+.cky-modal .cky-btn {
+	font-family: var(--wp--preset--font-family--body) !important;
+	font-size: var(--wp--preset--font-size--small) !important;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+	border-radius: var(--wp--custom--radius--sm) !important;
+	border: 1px solid var(--wp--preset--color--primary) !important;
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--30) !important;
+	margin: 0 !important;
+	width: 100% !important;
+	opacity: 1 !important;
+}
+
+.cky-consent-container .cky-btn-accept,
+.cky-consent-container .cky-btn-reject,
+.cky-modal .cky-btn-accept,
+.cky-modal .cky-btn-reject {
+	background: var(--wp--preset--color--primary) !important;
+	color: var(--wp--preset--color--base) !important;
+}
+
+.cky-consent-container .cky-btn-customize,
+.cky-modal .cky-btn-preferences {
+	background: transparent !important;
+	color: var(--wp--preset--color--primary) !important;
+}
+
+.cky-consent-container .cky-btn-accept:hover,
+.cky-consent-container .cky-btn-reject:hover,
+.cky-modal .cky-btn-accept:hover,
+.cky-modal .cky-btn-reject:hover {
+	background: var(--wp--preset--color--primary-dark) !important;
+}
+
+.cky-consent-container .cky-btn-customize:hover,
+.cky-modal .cky-btn-preferences:hover {
+	background: var(--wp--preset--color--accent-pale) !important;
+}
+
+.cky-consent-container .cky-btn:focus-visible,
+.cky-modal .cky-btn:focus-visible,
+.cky-modal .cky-accordion-btn:focus-visible,
+.cky-modal .cky-btn-close:focus-visible,
+.cky-btn-revisit-wrapper:focus-within {
+	outline: 2px solid var(--wp--preset--color--accent) !important;
+	outline-offset: 2px !important;
+}
+
+/* Inställningarna */
+.cky-modal .cky-preference-center {
+	background: var(--wp--preset--color--base) !important;
+	border-radius: var(--wp--custom--radius--mid) !important;
+	box-shadow: var(--wp--custom--shadow--lg) !important;
+	font-family: var(--wp--preset--font-family--body) !important;
+	color: var(--wp--preset--color--contrast) !important;
+}
+
+.cky-modal .cky-preference-title {
+	font-family: var(--wp--preset--font-family--display) !important;
+	font-size: var(--wp--preset--font-size--x-large) !important;
+	font-weight: 700 !important;
+	color: var(--wp--preset--color--primary) !important;
+}
+
+.cky-modal .cky-preference-content-wrapper,
+.cky-modal .cky-preference-content-wrapper p,
+.cky-modal .cky-accordion-header-des,
+.cky-modal .cky-accordion-header-des p {
+	font-size: var(--wp--preset--font-size--small) !important;
+	line-height: 1.55 !important;
+	color: var(--wp--preset--color--secondary-text) !important;
+}
+
+.cky-modal .cky-show-desc-btn {
+	color: var(--wp--preset--color--accent-text) !important;
+	font-weight: 500 !important;
+}
+
+/* Ett kort per kategori */
+.cky-modal .cky-accordion {
+	border: 1px solid var(--wp--preset--color--border) !important;
+	border-radius: var(--wp--custom--radius--md) !important;
+	padding: var(--wp--preset--spacing--30) !important;
+	margin-bottom: var(--wp--preset--spacing--20) !important;
+	background: var(--wp--preset--color--base) !important;
+}
+
+.cky-modal .cky-accordion:hover,
+.cky-modal .cky-accordion.cky-accordion-active {
+	background: var(--wp--preset--color--base-muted) !important;
+}
+
+.cky-modal .cky-accordion-btn {
+	font-family: var(--wp--preset--font-family--body) !important;
+	font-size: var(--wp--preset--font-size--medium) !important;
+	font-weight: 600 !important;
+	color: var(--wp--preset--color--primary) !important;
+}
+
+.cky-modal .cky-always-active {
+	color: var(--wp--preset--color--success) !important;
+	font-weight: 600 !important;
+}
+
+.cky-modal .cky-switch input[type="checkbox"]:checked {
+	background: var(--wp--preset--color--primary) !important;
+}
+
+.cky-modal .cky-footer-wrapper,
+.cky-modal .cky-prefrence-btn-wrapper {
+	background: var(--wp--preset--color--base) !important;
+	border-color: var(--wp--preset--color--border) !important;
+}
+
+.cky-modal .cky-prefrence-btn-wrapper {
+	gap: var(--wp--preset--spacing--20) !important;
+}
+
+/* Knappen som öppnar valet igen */
+.cky-btn-revisit-wrapper {
+	background-color: var(--wp--preset--color--primary) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cky-consent-container,
+	.cky-modal,
+	.cky-modal .cky-preference-center {
+		transition: none !important;
+		animation: none !important;
+	}
+}
