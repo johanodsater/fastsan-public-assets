@@ -1,9 +1,10 @@
 /*
  * Fastsan: kakrutan (CookieYes) i Fastsans form.
  * Lager L1.5 (anpassningslager): ett externt tillägg följer sajtens tokens. Inga hex-värden, ingen egen clamp().
- * Version 0.1.1 (utkast, B 2026-12-01, ägarorder Johan 13:59 "utkast bannerutseende").
+ * Version 0.1.2 (utkast, B 2026-12-01, ägarorder Johan 13:59 "utkast bannerutseende").
  * 0.1.1: placeringen styrs av mu-plugins/aib-consent-gate.php (centrerad och blockerande), regeln här togs bort.
  *        Texten får ingen egen rullningslist på telefon.
+ * 0.1.2: Acceptera alla till vänster, Avvisa alla till höger (Johan 2026-12-01 14:17 "Acceptera alla ska vara till vänster det är standard").
  * Laddas bara bakom förhandsnyckeln i mu-plugins/fastsan-samtycke-stil.php tills Johan säger "kör byte".
  * CookieYes skriver färger direkt på knapparna (style-attribut), därför !important på färgerna.
  * Avvisa alla och Acceptera alla har samma utseende: att avvisa ska vara lika lätt som att godkänna.
@@ -40,7 +41,7 @@
 	color: var(--wp--preset--color--secondary-text) !important;
 }
 
-/* Knapparna: Avvisa och Acceptera bredvid varandra, Anpassa på egen rad under */
+/* Knapparna: Acceptera till vänster och Avvisa till höger, Anpassa på egen rad under */
 .cky-consent-container .cky-notice-btn-wrapper {
 	display: grid !important;
 	grid-template-columns: 1fr 1fr;
@@ -48,8 +49,8 @@
 	margin-top: var(--wp--preset--spacing--30) !important;
 }
 
-.cky-consent-container .cky-notice-btn-wrapper .cky-btn-reject { order: 1; }
-.cky-consent-container .cky-notice-btn-wrapper .cky-btn-accept { order: 2; }
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-accept { order: 1; }
+.cky-consent-container .cky-notice-btn-wrapper .cky-btn-reject { order: 2; }
 .cky-consent-container .cky-notice-btn-wrapper .cky-btn-customize { order: 3; grid-column: 1 / -1; }
 
 .cky-consent-container .cky-btn,
