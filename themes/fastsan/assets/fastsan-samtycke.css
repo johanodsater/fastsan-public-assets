@@ -1,8 +1,9 @@
 /*
  * Fastsan: kakrutan (CookieYes) i Fastsans form.
  * Lager L1.5 (anpassningslager): ett externt tillägg följer sajtens tokens. Inga hex-värden, ingen egen clamp().
- * Version 1.0.0 (B 2026-12-01). Utkast på ägarorder Johan 13:59 "utkast bannerutseende", byte 14:30 "kör byte".
- * 0.1.1: placeringen styrs av mu-plugins/aib-consent-gate.php (centrerad och blockerande), regeln här togs bort.
+ * Version 1.1.0 (B 2026-12-01). Utkast på ägarorder Johan 13:59 "utkast bannerutseende", byte 14:30 "kör byte".
+ * 1.1.0: rutan står i nederkant, mitt på sidan (Johan 14:40 "sänk cookie banner så det börjar i nederkant på sidan"). Spärren från aib-consent-gate.php är kvar.
+ * 0.1.1: placeringen styrdes av mu-plugins/aib-consent-gate.php (centrerad och blockerande).
  *        Texten får ingen egen rullningslist på telefon.
  * 0.1.2: Acceptera alla till vänster, Avvisa alla till höger (Johan 2026-12-01 14:17 "Acceptera alla ska vara till vänster det är standard").
  * 0.1.3: Acceptera alla överst över hela bredden, Anpassa och Avvisa alla som två mindre knappar under (Johan 14:23).
@@ -12,7 +13,15 @@
  * CookieYes skriver färger direkt på knapparna (style-attribut), därför !important på färgerna.
  */
 
-/* Rutan. Placering och bredd: aib-consent-gate.php */
+/* Rutan: i nederkant, mitt på sidan. Går före aib-consent-gate.php, som centrerar rutan. Bredden och spärren kommer därifrån. */
+body .cky-consent-container:not(.cky-hide) {
+	top: auto !important;
+	bottom: var(--wp--preset--spacing--40) !important;
+	left: 50% !important;
+	right: auto !important;
+	transform: translateX(-50%) !important;
+}
+
 .cky-consent-container .cky-consent-bar {
 	background: var(--wp--preset--color--base) !important;
 	border: 1px solid var(--wp--preset--color--border) !important;
