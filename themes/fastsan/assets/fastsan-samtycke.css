@@ -1,14 +1,15 @@
 /*
  * Fastsan: kakrutan (CookieYes) i Fastsans form.
  * Lager L1.5 (anpassningslager): ett externt tillägg följer sajtens tokens. Inga hex-värden, ingen egen clamp().
- * Version 0.1.3 (utkast, B 2026-12-01, ägarorder Johan 13:59 "utkast bannerutseende").
+ * Version 0.1.4 (utkast, B 2026-12-01, ägarorder Johan 13:59 "utkast bannerutseende").
  * 0.1.1: placeringen styrs av mu-plugins/aib-consent-gate.php (centrerad och blockerande), regeln här togs bort.
  *        Texten får ingen egen rullningslist på telefon.
  * 0.1.2: Acceptera alla till vänster, Avvisa alla till höger (Johan 2026-12-01 14:17 "Acceptera alla ska vara till vänster det är standard").
  * 0.1.3: Acceptera alla överst över hela bredden, Anpassa och Avvisa alla som två mindre knappar under (Johan 14:23).
+ * 0.1.4: Anpassa och Avvisa alla i rutan har samma grå färg (Johan 14:27 "dom nedre knapparna ska båda vara samma färg dvs gråa").
+ * Avvisa alla och Acceptera alla har kvar samma utseende i inställningarna.
  * Laddas bara bakom förhandsnyckeln i mu-plugins/fastsan-samtycke-stil.php tills Johan säger "kör byte".
  * CookieYes skriver färger direkt på knapparna (style-attribut), därför !important på färgerna.
- * Avvisa alla och Acceptera alla har samma utseende: att avvisa ska vara lika lätt som att godkänna.
  */
 
 /* Rutan. Placering och bredd: aib-consent-gate.php */
@@ -69,27 +70,37 @@
 }
 
 .cky-consent-container .cky-btn-accept,
-.cky-consent-container .cky-btn-reject,
 .cky-modal .cky-btn-accept,
 .cky-modal .cky-btn-reject {
 	background: var(--wp--preset--color--primary) !important;
 	color: var(--wp--preset--color--base) !important;
 }
 
-.cky-consent-container .cky-btn-customize,
 .cky-modal .cky-btn-preferences {
 	background: transparent !important;
 	color: var(--wp--preset--color--primary) !important;
 }
 
+/* De två mindre knapparna i rutan, Anpassa och Avvisa alla: samma grå (Johan 14:27) */
+.cky-consent-container .cky-btn-customize,
+.cky-consent-container .cky-btn-reject {
+	background: var(--wp--preset--color--border) !important;
+	border-color: var(--wp--preset--color--border) !important;
+	color: var(--wp--preset--color--primary) !important;
+}
+
 .cky-consent-container .cky-btn-accept:hover,
-.cky-consent-container .cky-btn-reject:hover,
 .cky-modal .cky-btn-accept:hover,
 .cky-modal .cky-btn-reject:hover {
 	background: var(--wp--preset--color--primary-dark) !important;
 }
 
 .cky-consent-container .cky-btn-customize:hover,
+.cky-consent-container .cky-btn-reject:hover {
+	background: var(--wp--preset--color--accent-pale) !important;
+	border-color: var(--wp--preset--color--accent-soft) !important;
+}
+
 .cky-modal .cky-btn-preferences:hover {
 	background: var(--wp--preset--color--accent-pale) !important;
 }
