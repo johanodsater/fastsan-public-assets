@@ -1,23 +1,15 @@
 /*
  * Fastsan: kakrutan (CookieYes) i Fastsans form.
  * Lager L1.5 (anpassningslager): ett externt tillägg följer sajtens tokens. Inga hex-värden, ingen egen clamp().
- * Version 0.1.0 (utkast, B 2026-12-01, ägarorder Johan 13:59 "utkast bannerutseende").
+ * Version 0.1.1 (utkast, B 2026-12-01, ägarorder Johan 13:59 "utkast bannerutseende").
+ * 0.1.1: placeringen styrs av mu-plugins/aib-consent-gate.php (centrerad och blockerande), regeln här togs bort.
+ *        Texten får ingen egen rullningslist på telefon.
  * Laddas bara bakom förhandsnyckeln i mu-plugins/fastsan-samtycke-stil.php tills Johan säger "kör byte".
  * CookieYes skriver färger direkt på knapparna (style-attribut), därför !important på färgerna.
  * Avvisa alla och Acceptera alla har samma utseende: att avvisa ska vara lika lätt som att godkänna.
  */
 
-/* Rutan */
-.cky-consent-container.cky-box-bottom-left,
-.cky-consent-container.cky-box-bottom-right,
-.cky-consent-container {
-	width: min(27.5rem, calc(100vw - 2rem)) !important;
-	left: var(--wp--preset--spacing--40) !important;
-	right: auto !important;
-	bottom: var(--wp--preset--spacing--40) !important;
-	transform: none !important;
-}
-
+/* Rutan. Placering och bredd: aib-consent-gate.php */
 .cky-consent-container .cky-consent-bar {
 	background: var(--wp--preset--color--base) !important;
 	border: 1px solid var(--wp--preset--color--border) !important;
@@ -34,6 +26,11 @@
 	line-height: 1.25 !important;
 	color: var(--wp--preset--color--primary) !important;
 	margin: 0 0 var(--wp--preset--spacing--20) !important;
+}
+
+.cky-consent-container .cky-notice-des {
+	max-height: none !important;
+	overflow: visible !important;
 }
 
 .cky-consent-container .cky-notice-des,
