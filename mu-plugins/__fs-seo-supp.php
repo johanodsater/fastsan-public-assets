@@ -2,9 +2,10 @@
 /**
  * Plugin Name: FS SEO Supplement
  * Description: Renders <title>, <meta description>, OG/Twitter cards (inkl. og:image + twitter:image från Rank Math) och Schema.org JSON-LD från rank_math_* postmeta.
- * Version: 1.9.1
+ * Version: 1.9.2
  * Author: AIB / C (S153-C)
  *
+ * v1.9.2 (2026-12-03, B): Offer-namn och beskrivning för asbestprovet enligt Johans text 00:57-00:58 ("Platsbesök", utbildning i Asbest – Full kompetens, expressanalys samma dag mot tillägg). Ägarorder "kör + namn".
  * v1.9.1 (2026-12-03, B): Offer-beskrivningen för asbestprovet utan "certifierad" (CMF-certifieringen pågår) och med akut express samma dag. Ägarorder Johan 2026-12-03 00:29 "kör schema-rättelse".
  * v1.9.0 (2026-11-20, B): makesOffer även på startsidan och dess utkast, men bara när sidans eget innehåll visar priset "2 495 kr". Schemat påstår aldrig ett pris som besökaren inte ser. Ägarorder 2026-11-20.
  * v1.8.0 (2026-10-19, C): makesOffer (Offer 2495 SEK asbestprov inkl. ett prov, Offer 650 SEK extra prov) pa asbestsidan och dess utkast (_aib_utkast_for). Agarbeslut pris 2026-10-19, rela B->C tillagg 1. priceRange oforandrad sajtvid.
@@ -175,8 +176,8 @@ add_action('wp_head', function() {
             $schema['makesOffer'] = [
                 [
                     '@type' => 'Offer',
-                    'name' => 'Asbestprov med hembesök – ett prov ingår',
-                    'description' => 'Hembesök, provtagning, analys i oberoende laboratorium och skriftlig rapport. Svar normalt inom 3 dagar, eller samma dag med akut express mot tillägg.',
+                    'name' => 'Asbestprov med platsbesök – ett prov ingår',
+                    'description' => 'Platsbesök och provtagning utförs av personal med dokumenterad utbildning i Asbest – Full kompetens. Proverna analyseras av ett oberoende laboratorium och resultatet sammanställs i en skriftlig rapport. Svar lämnas normalt inom tre dagar, med möjlighet till expressanalys samma dag mot tillägg.',
                     'price' => '2495',
                     'priceCurrency' => 'SEK',
                     'availability' => 'https://schema.org/InStock',
