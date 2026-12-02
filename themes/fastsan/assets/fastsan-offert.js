@@ -1,5 +1,7 @@
 /*
- * Fastsan offert-form binding v1.3.0 (2026-12-02, B)
+ * Fastsan offert-form binding v1.3.1 (2026-12-02, B)
+ * 1.3.1: textrutan ar obligatorisk nar Annat ar valt (Johan 17:31 "om dom valjer annat sa maste dom ocksa skriva
+ *        text i rutan"). Dold ruta ar aldrig obligatorisk, sa formularet stoppas inte av ett falt som inte syns.
  * 1.3.0: fragan "Hur hittade du oss?" (#of-hittade, frivillig) skickas som found_via, och den egna texten
  *        (#of-hittade-text) som found_via_text nar Annat ar valt. Textrutan visas bara vid Annat.
  *        Kontrakt: fastsan-lead-pipeline v0.9.0. Johans order 2026-12-02 17:10.
@@ -93,7 +95,11 @@
     if (!hittade || !hittadeFalt) return;
     var annat = hittade.value === 'annat';
     hittadeFalt.hidden = !annat;
-    if (!annat) { var t = document.getElementById('of-hittade-text'); if (t) t.value = ''; }
+    var t = document.getElementById('of-hittade-text');
+    if (t) {
+      t.required = annat;
+      if (!annat) t.value = '';
+    }
   }
   if (hittade) { hittade.addEventListener('change', visaHittadeText); visaHittadeText(); }
 
