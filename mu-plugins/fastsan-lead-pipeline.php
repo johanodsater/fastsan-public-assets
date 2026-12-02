@@ -2,10 +2,14 @@
 /**
  * Plugin Name: Fastsan Lead Pipeline
  * Description: Lead-capture + statusmaskin. REST POST /wp-json/fastsan/v1/lead → DB → action fastsan_lead_created → e-postnotis till Daniel med signerade ett-tryck-statuslänkar. Daglig cron påminner (3/10/30 dagar, eskalering vid 3:e). REST POST /wp-json/fastsan/v1/lead/<id>/confirm tar emot kundens bokningsbekräftelse (fakturauppgifter). Statusbyte firar fastsan_lead_status_changed (framtida CAPI-krok, inget Meta-anrop i denna version).
- * Version: 0.8.0
+ * Version: 0.9.0
  * Author: B (Claude orchestrator), Fastsan AB
  * Requires PHP: 8.0
  *
+ * v0.9.0 (2026-12-02, B, agarorder Johan 17:10 "kor", plan claude/Fastsan_F4_Hur_Hittade_Du_Oss_Plan_2026-12-02.md):
+ *   fragan "Hur hittade du oss?" i offertformularet. Kolumnerna found_via (webben, ai, meta, rekommendation,
+ *   tidigare_kund, annat eller tomt) och found_via_text (kundens egen text vid annat, hogst 200 tecken).
+ *   Okanda varden sparas som tomt. Mejlet till Daniel far raden "Hittade oss" under Kalla.
  * v0.8.0 (2026-11-23, B, agarorder Johan 17:16 "kor", QA-planen punkt 6): gallring enligt integritetspolicyn
  *   (/integritetspolicy/, "Hur lange vi sparar uppgifterna"). Den dagliga korningen raderar forfragningar som
  *   inte lett till uppdrag (alla lagen utom booked och won) nar senaste kontakt ar aldre an 2 ar, och
@@ -49,7 +53,7 @@ if (!defined('ABSPATH')) return;
 if (defined('FASTSAN_LEAD_PIPELINE_LOADED')) return;
 define('FASTSAN_LEAD_PIPELINE_LOADED', true);
 define('FASTSAN_LEAD_TABLE', 'fastsan_leads');
-define('FASTSAN_LEAD_PIPELINE_VERSION', '0.8.0');
+define('FASTSAN_LEAD_PIPELINE_VERSION', '0.9.0');
 define('FASTSAN_LEAD_NOTIFY_EMAIL', 'daniel@fastsan.se'); // kanon (agarbeslut 2026-09-05)
 define('FASTSAN_LEAD_ESCALATION_EMAIL', 'odsater@gmail.com'); // CC vid 3:e paminnelsen. Agarbeslut 2026-09-07: johan@aibrick.se finns inte (554 No Such User Here)
 define('FASTSAN_LEAD_SECRET_OPTION', 'fastsan_lead_action_secret');
@@ -135,6 +139,8 @@ function fastsan_lead_create_table() {
         fb_form_id VARCHAR(32) NULL,
         fb_ad_id VARCHAR(32) NULL,
         fb_campaign_id VARCHAR(32) NULL,
+        found_via VARCHAR(32) NULL,
+        found_via_text VARCHAR(255) NULL,
         PRIMARY KEY  (id),
         KEY idx_created (created_at),
         KEY idx_status (status),
@@ -429,6 +435,15 @@ function fastsan_lead_handle(WP_REST_Request $req) {
     $urg = strtolower((string) ($req->get_param('urgency') ?? 'normal'));
     if (!in_array($urg, $allowed_urg, true)) $urg = 'normal';
 
+    // v0.9.0: "Hur hittade du oss?" (frivillig). Bara kanda varden; egen text bara vid annat.
+    $found = strtolower(trim((string) ($req->get_param('found_via') ?? '')));
+    if (!array_key_exists($found, fastsan_lead_found_via_labels())) $found = '';
+    $found_text = '';
+    if ($found === 'annat') {
+        $found_text = sanitize_text_field((string) ($req->get_param('found_via_text') ?? ''));
+        $found_text = function_exists('mb_substr') ? mb_substr($found_text, 0, 200) : substr($found_text, 0, 200);
+    }
+
     $now = current_time('mysql');
     $data = [
         'created_at'             => $now,
@@ -448,6 +463,8 @@ function fastsan_lead_handle(WP_REST_Request $req) {
         'ip_address'             => isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field($_SERVER['REMOTE_ADDR']) : '',
         'user_agent'             => isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_textarea_field($_SERVER['HTTP_USER_AGENT']) : '',
         'referer'                => isset($_SERVER['HTTP_REFERER']) ? esc_url_raw($_SERVER['HTTP_REFERER']) : '',
+        'found_via'              => $found,
+        'found_via_text'         => $found_text,
     ];
 
     $inserted = $wpdb->insert($table, $data);
@@ -717,6 +734,27 @@ function fastsan_lead_send_mail(string $to, string $subject, string $text, strin
 }
 
 /** Detaljtext om leadet (utan lankar). */
+/** v0.9.0: svarsalternativen pa "Hur hittade du oss?" (Johans val 2026-12-02 17:05). Nyckeln sparas, texten visas. */
+function fastsan_lead_found_via_labels(): array {
+    return [
+        'webben'         => 'Sökte på webben',
+        'ai'             => 'AI-tjänst (t.ex. ChatGPT eller Gemini)',
+        'meta'           => 'Facebook eller Instagram',
+        'rekommendation' => 'Rekommendation eller tips från någon',
+        'tidigare_kund'  => 'Tidigare kund',
+        'annat'          => 'Annat',
+    ];
+}
+
+function fastsan_lead_found_via_text(array $lead): string {
+    $k = (string) ($lead['found_via'] ?? '');
+    $labels = fastsan_lead_found_via_labels();
+    if ($k === '' || !isset($labels[$k])) return '(inget svar)';
+    $t = $labels[$k];
+    if ($k === 'annat' && !empty($lead['found_via_text'])) $t .= ': ' . $lead['found_via_text'];
+    return $t;
+}
+
 function fastsan_lead_notify_details(array $lead): string {
     $is_fb = (($lead['source'] ?? '') === 'facebook');
     $body  = $is_fb ? "Ny förfrågan inkommen via Facebook-annons\n\n" : "Ny förfrågan inkommen via fastsan.se\n\n";
@@ -732,6 +770,7 @@ function fastsan_lead_notify_details(array $lead): string {
     $body .= sprintf("Objekttyp:      %s\n", $lead['object_type']);
     $body .= sprintf("Brådska:        %s\n", $lead['urgency']);
     $body .= sprintf("Källa:          %s\n", $is_fb ? 'Facebook (kampanj ' . ($lead['fb_campaign_id'] ?? '-') . ', annons ' . ($lead['fb_ad_id'] ?? '-') . ')' : $lead['source']);
+    if (!$is_fb) $body .= sprintf("Hittade oss:    %s\n", fastsan_lead_found_via_text($lead));
     if (!empty($lead['message'])) {
         $body .= "\nMeddelande:\n" . $lead['message'] . "\n";
     }

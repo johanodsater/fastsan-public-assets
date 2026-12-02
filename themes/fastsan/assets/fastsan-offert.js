@@ -1,5 +1,8 @@
 /*
- * Fastsan offert-form binding v1.2.0 (2026-11-23, B)
+ * Fastsan offert-form binding v1.3.0 (2026-12-02, B)
+ * 1.3.0: fragan "Hur hittade du oss?" (#of-hittade, frivillig) skickas som found_via, och den egna texten
+ *        (#of-hittade-text) som found_via_text nar Annat ar valt. Textrutan visas bara vid Annat.
+ *        Kontrakt: fastsan-lead-pipeline v0.9.0. Johans order 2026-12-02 17:10.
  * 1.2.0: robotskydd mot fastsan-lead-pipeline v0.7.0 — ett dolt kontrollfalt (fs_kontroll, ska vara tomt)
  *        och en biljett fran GET /wp-json/fastsan/v1/lead-token (ft + fs) som servern kraver ska vara
  *        minst 3 s gammal. Biljetten hamtas nar nagon borjar fylla i; ar den for gammal hamtas en ny.
@@ -83,6 +86,17 @@
     el.innerHTML = html;
   }
 
+  // 1.3.0: textrutan for egen text visas bara nar "Annat" ar valt i "Hur hittade du oss?".
+  var hittade = document.getElementById('of-hittade');
+  var hittadeFalt = document.getElementById('of-hittade-annat');
+  function visaHittadeText() {
+    if (!hittade || !hittadeFalt) return;
+    var annat = hittade.value === 'annat';
+    hittadeFalt.hidden = !annat;
+    if (!annat) { var t = document.getElementById('of-hittade-text'); if (t) t.value = ''; }
+  }
+  if (hittade) { hittade.addEventListener('change', visaHittadeText); visaHittadeText(); }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!form.reportValidity()) return;
@@ -108,7 +122,9 @@
       object_type: tjanst === 'markmiljo' ? 'mark' : 'unknown',
       urgency: tjanst === 'akut' ? 'akut' : 'normal',
       consent_marketing: !!f.get('marknad'),
-      source: 'kontakt-offert'
+      source: 'kontakt-offert',
+      found_via: String(f.get('hittade') || ''),
+      found_via_text: String(f.get('hittade') || '') === 'annat' ? String(f.get('hittade_text') || '').trim().slice(0, 200) : ''
     };
 
     if (btn) { btn.disabled = true; btn.textContent = 'Skickar\u2026'; }
