@@ -2,9 +2,10 @@
 /**
  * Plugin Name: FS SEO Supplement
  * Description: Renders <title>, <meta description>, OG/Twitter cards (inkl. og:image + twitter:image från Rank Math) och Schema.org JSON-LD från rank_math_* postmeta.
- * Version: 1.9.0
+ * Version: 1.9.1
  * Author: AIB / C (S153-C)
  *
+ * v1.9.1 (2026-12-03, B): Offer-beskrivningen för asbestprovet utan "certifierad" (CMF-certifieringen pågår) och med akut express samma dag. Ägarorder Johan 2026-12-03 00:29 "kör schema-rättelse".
  * v1.9.0 (2026-11-20, B): makesOffer även på startsidan och dess utkast, men bara när sidans eget innehåll visar priset "2 495 kr". Schemat påstår aldrig ett pris som besökaren inte ser. Ägarorder 2026-11-20.
  * v1.8.0 (2026-10-19, C): makesOffer (Offer 2495 SEK asbestprov inkl. ett prov, Offer 650 SEK extra prov) pa asbestsidan och dess utkast (_aib_utkast_for). Agarbeslut pris 2026-10-19, rela B->C tillagg 1. priceRange oforandrad sajtvid.
  * v1.7.0 (2026-09-22, C): ProfessionalService får image (loggan), geo (OSM building 429741114, 59.18139/18.16310) och openingHoursSpecification mån–fre 08–17 (ägarlämnade tider, samma som Google-profilen). Tar Rich Results-varningarna för Lokala företag.
@@ -175,7 +176,7 @@ add_action('wp_head', function() {
                 [
                     '@type' => 'Offer',
                     'name' => 'Asbestprov med hembesök – ett prov ingår',
-                    'description' => 'Hembesök, certifierad provtagning, analys i oberoende laboratorium och skriftlig rapport. Normal svarstid 3 dagar.',
+                    'description' => 'Hembesök, provtagning, analys i oberoende laboratorium och skriftlig rapport. Svar normalt inom 3 dagar, eller samma dag med akut express mot tillägg.',
                     'price' => '2495',
                     'priceCurrency' => 'SEK',
                     'availability' => 'https://schema.org/InStock',
