@@ -2,8 +2,13 @@
 /**
  * Plugin Name: AIB Klickkarta (Fastsans egen klickkarta)
  * Description: Sparar klick och hur långt besökaren rullade i en egen tabell i sajtens databas, och ritar dem ovanpå sidan i Verktyg → Klickkarta. Inga kakor, inget besökar-id, inget sparat i webbläsaren och ingen IP-adress sparas. Mäter alla besökare utan samtycke (Johans beslut B1 A, 2026-11-26). Klick från Johans och kontorets adresser (samma som IP-regeln i Taggstyrning) sparas inte; adressen används bara i jämförelsen. Gallring efter 24 månader. Spärr: skriptet laddas bara när wp_option aib_klickkarta_live är 1, eller med provnyckeln i adressen (?aib_klickprov=<nyckel>, visas i Verktyg → Klickkarta). Provklick märks prov=1 och gallras efter 30 dagar. Stängs av med konstanten AIB_KLICKKARTA_AV eller genom att filen tas bort; tabellen ligger kvar.
- * Version: 1.0.2
+ * Version: 1.1.0
  *
+ * v1.1.0 (B, 2026-12-02, ägarorder Johan 16:41 "kör", plan claude/Fastsan_Samtycke_Rakning_Plan_2026-12-02.md, besluten
+ *   B1 inbyggt, B2 nej, B3 ja): räknar valen i kakrutan utan kakor. Typ v = rutan visad (en gång per sidvisning utan sparat
+ *   val). Typ c = ett val: elem = knapp (acceptera-alla, avvisa-alla, spara-val), text = kategorierna med ja utom nödvändiga,
+ *   sektion = forsta-ruta, forsta-installningar eller andring. Samma spärrar som klicken. Rutan "Samtycke i kakrutan" i
+ *   Verktyg → Klickkarta. Kartan och listorna läser bara typ k och r och påverkas inte.
  * v1.0.2 (B, 2026-11-26, ägarorder Johan 12:09 "kör 1.0.2", efter skärmbilden av visningen 12:04): större prickar på kartan,
  *   och klick som ligger inom 16 px från varandra ritas som en prick med antalet. En länk utan id och klass namnges efter
  *   adressen ("a → /tjanster/") i stället för bara "a".
@@ -17,7 +22,7 @@
 
 if (!defined('ABSPATH')) return;
 if (defined('AIB_KLICKKARTA_LOADED')) return;
-define('AIB_KLICKKARTA_LOADED', '1.0.2');
+define('AIB_KLICKKARTA_LOADED', '1.1.0');
 
 const AIB_KLICKKARTA_TABELL = 'aib_klick';
 const AIB_KLICKKARTA_DB = '2';
@@ -200,6 +205,17 @@ add_action('init', static function () {
         $rf = aib_klickkarta_int($d['r'], 0, 10000);
         $rader[] = ['r', 0, (int) round($rf / 10000 * $sidhojd), $rf, '', '', '', 0, 0];
     }
+    if (!empty($d['sv'])) {
+        $rader[] = ['v', 0, 0, 0, '', '', '', 0, 0];
+    }
+    if (isset($d['sc']) && is_array($d['sc']) && count($d['sc']) >= 3) {
+        $knapp = is_scalar($d['sc'][0]) ? (string) $d['sc'][0] : '';
+        $del = is_scalar($d['sc'][2]) ? (string) $d['sc'][2] : '';
+        $kat = array_values(array_intersect(['functional', 'analytics', 'performance', 'advertisement'], explode(',', is_scalar($d['sc'][1]) ? (string) $d['sc'][1] : '')));
+        if (in_array($knapp, ['acceptera-alla', 'avvisa-alla', 'spara-val'], true) && in_array($del, ['forsta-ruta', 'forsta-installningar', 'andring'], true)) {
+            $rader[] = ['c', 0, 0, 0, $knapp, implode(',', $kat), $del, 0, 0];
+        }
+    }
     if (!$rader) aib_klickkarta_svara($prov ? 200 : 204, $prov ? ['ok' => true, 'sparade' => 0, 'intern' => $intern] : null);
 
     global $wpdb;
@@ -226,7 +242,7 @@ add_action('wp_footer', static function () {
     if (!$prov && !aib_klickkarta_live()) return;
     $p = $prov ? aib_klickkarta_provnyckel() : '';
     ?>
-<!-- AIB Klickkarta 1.0.2 / inga kakor, inget besökar-id -->
+<!-- AIB Klickkarta 1.1.0 / inga kakor, inget besökar-id -->
 <script>
 (function(){
 var U=<?php echo wp_json_encode(home_url('/?aib_klick=1')); ?>,P=<?php echo wp_json_encode($p); ?>,q=[],maxr=0,klar=false;
@@ -270,6 +286,11 @@ var txt=/^(INPUT|TEXTAREA|SELECT)$/.test(vis.tagName)||(!el&&vis.children.length
 q.push([Math.min(10000,x),Math.round(e.pageY),Math.min(10000,Math.round(e.pageY/m.h*10000)),besk(vis),txt,del(vis),el?0:1,fast(vis)]);
 if(q.length>=20)skicka(false);
 },true);
+function skickaS(x){var m=dok(),data={v:1,s:location.pathname.slice(0,191),w:window.innerWidth,dh:m.h,p:P};for(var k in x)data[k]=x[k];var b=JSON.stringify(data),ok=false;try{ok=!!(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'})));}catch(e){}if(!ok){try{fetch(U,{method:'POST',body:b,keepalive:true,credentials:'same-origin',headers:{'Content-Type':'text/plain'}});}catch(e){}}}
+var visad=false,valt=false,senast=null;
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.cky-btn'):null;if(!b)return;var c=String(b.className||'');var kn=/cky-btn-accept/.test(c)?'acceptera-alla':/cky-btn-reject/.test(c)?'avvisa-alla':/cky-btn-preferences/.test(c)?'spara-val':'';if(kn)senast={k:kn,d:b.closest('.cky-modal')?'installningar':'ruta',t:Date.now()};},true);
+document.addEventListener('cookieyes_consent_update',function(e){if(!senast||Date.now()-senast.t>5000)return;var a=(e.detail&&e.detail.accepted)||[];var del=(visad&&!valt)?'forsta-'+senast.d:'andring';valt=true;skickaS({sc:[senast.k,a.filter(function(x){return x!=='necessary';}).join(','),del]});senast=null;});
+(function vis(n){var c=document.querySelector('.cky-consent-container');if(c&&!c.classList.contains('cky-hide')){visad=true;skickaS({sv:1});return;}if(n<20)setTimeout(function(){vis(n+1);},300);})(0);
 addEventListener('pagehide',function(){skicka(true);});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')skicka(true);});
 })();
@@ -332,6 +353,17 @@ function aib_klickkarta_visning() {
     $visningar = count($rull);
     $totalt = (int) $wpdb->get_var("SELECT COUNT(*) FROM $t");
     $provnyckel = aib_klickkarta_provnyckel();
+    $samtycke = (array) $wpdb->get_row($wpdb->prepare(
+        "SELECT SUM(typ='v') AS visad, SUM(typ='c' AND sektion LIKE 'forsta%%') AS forsta, SUM(typ='c' AND sektion LIKE 'forsta%%' AND elem='acceptera-alla') AS acc, SUM(typ='c' AND sektion LIKE 'forsta%%' AND elem='avvisa-alla') AS avv, SUM(typ='c' AND sektion LIKE 'forsta%%' AND elem='spara-val') AS eget, SUM(typ='c' AND sektion LIKE 'forsta%%' AND elem='spara-val' AND FIND_IN_SET('analytics', text) > 0) AS eget_analys, SUM(typ='c' AND sektion LIKE 'forsta%%' AND elem='spara-val' AND FIND_IN_SET('advertisement', text) > 0) AS eget_mark, SUM(typ='c' AND sektion LIKE 'forsta%%' AND FIND_IN_SET('analytics', text) > 0) AS analys_ja, SUM(typ='c' AND sektion LIKE 'forsta%%' AND FIND_IN_SET('advertisement', text) > 0) AS mark_ja, SUM(typ='c' AND sektion = 'andring') AS andring FROM $t WHERE typ IN ('v','c') AND tid >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL %d DAY) AND $provvillkor",
+        $dagar), ARRAY_A);
+    $samtycke = array_map('intval', $samtycke);
+    foreach (['visad', 'forsta', 'acc', 'avv', 'eget', 'eget_analys', 'eget_mark', 'analys_ja', 'mark_ja', 'andring'] as $f) {
+        if (!isset($samtycke[$f])) $samtycke[$f] = 0;
+    }
+    $lamnade = max(0, $samtycke['visad'] - $samtycke['forsta']);
+    $veckor = $wpdb->get_results($wpdb->prepare(
+        "SELECT YEARWEEK(tid, 3) AS vecka, MIN(DATE(tid)) AS fran, SUM(typ='v') AS visad, SUM(typ='c' AND sektion LIKE 'forsta%%') AS forsta, SUM(typ='c' AND sektion LIKE 'forsta%%' AND elem='acceptera-alla') AS acc, SUM(typ='c' AND sektion LIKE 'forsta%%' AND elem='avvisa-alla') AS avv, SUM(typ='c' AND sektion LIKE 'forsta%%' AND elem='spara-val') AS eget, SUM(typ='c' AND sektion LIKE 'forsta%%' AND FIND_IN_SET('analytics', text) > 0) AS analys_ja FROM $t WHERE typ IN ('v','c') AND tid >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL %d DAY) AND $provvillkor GROUP BY vecka ORDER BY vecka DESC LIMIT 12",
+        $dagar), ARRAY_A);
 
     $djup = [];
     foreach ([25, 50, 75, 100] as $p) {
@@ -370,6 +402,25 @@ function aib_klickkarta_visning() {
         <button class="button button-primary">Visa</button>
       </form>
 
+      <h2>Samtycke i kakrutan</h2>
+      <p class="description">Räknas utan kakor och utan besökar-id, med samma spärrar som klicken. Rutan visad = sidvisningar där rutan visades utan sparat val. Valen är det första valet i den sidvisningen. Lämnade utan val = rutan visad minus första val; spärren gör att sidan inte går att använda utan val. Sökrobotar som kör sidans skript kan räknas som visad och hamna där. Ändrade val senare, via knappen som öppnar valet igen: <?php echo (int) $samtycke['andring']; ?>.</p>
+      <div class="aib-kk-siffror">
+        <div>Rutan visad: <b><?php echo (int) $samtycke['visad']; ?></b></div>
+        <div>Acceptera alla: <b><?php echo (int) $samtycke['acc']; ?></b></div>
+        <div>Avvisa alla: <b><?php echo (int) $samtycke['avv']; ?></b></div>
+        <div>Eget val: <b><?php echo (int) $samtycke['eget']; ?></b> (Analys ja <?php echo (int) $samtycke['eget_analys']; ?>, Marknadsföring ja <?php echo (int) $samtycke['eget_mark']; ?>)</div>
+        <div>Lämnade utan val: <b><?php echo (int) $lamnade; ?></b></div>
+        <div>Ja till Analys: <b><?php echo (int) $samtycke['analys_ja']; ?></b> av <?php echo (int) $samtycke['visad']; ?></div>
+        <div>Ja till Marknadsföring: <b><?php echo (int) $samtycke['mark_ja']; ?></b> av <?php echo (int) $samtycke['visad']; ?></div>
+      </div>
+      <?php if ($veckor): ?>
+      <table class="widefat striped aib-kk-veckor"><thead><tr><th>Vecka</th><th>Från</th><th>Visad</th><th>Acceptera alla</th><th>Avvisa alla</th><th>Eget val</th><th>Lämnade utan val</th><th>Ja till Analys</th></tr></thead><tbody>
+      <?php foreach ($veckor as $v): ?>
+        <tr><td><?php echo esc_html(substr((string) $v['vecka'], 4)); ?></td><td><?php echo esc_html($v['fran']); ?></td><td><?php echo (int) $v['visad']; ?></td><td><?php echo (int) $v['acc']; ?></td><td><?php echo (int) $v['avv']; ?></td><td><?php echo (int) $v['eget']; ?></td><td><?php echo max(0, (int) $v['visad'] - (int) $v['forsta']); ?></td><td><?php echo (int) $v['analys_ja']; ?></td></tr>
+      <?php endforeach; ?>
+      </tbody></table>
+      <?php endif; ?>
+      <h2>Klick och rullning</h2>
       <div class="aib-kk-siffror">
         <div><b><?php echo count($klick); ?></b> klick på kartan</div>
         <div><b><?php echo (int) $fasta; ?></b> klick på fasta delar</div>
