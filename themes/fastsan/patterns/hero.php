@@ -89,11 +89,11 @@
 <!-- wp:group {"backgroundColor":"base","align":"full","className":"fs-hem fs-hem-fakta","layout":{"type":"constrained","contentSize":"1180px"}} -->
 <div class="wp-block-group alignfull fs-hem fs-hem-fakta has-base-background-color has-background"><!-- wp:list {"className":"fs-hem-fakta__lista"} -->
 <ul class="wp-block-list fs-hem-fakta__lista"><!-- wp:list-item -->
-<li><strong>2 495 kr</strong> Asbestprov med hembesök, inkl. moms</li>
+<li><strong>2 495 kr</strong> Asbestprov med platsbesök, inkl. moms</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>3 dagar</strong> Normal svarstid för asbestprov</li>
+<li><strong>Samma dag</strong> Svar med akut express. Normalt 3 dagar för asbestprov.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

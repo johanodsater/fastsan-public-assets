@@ -14,11 +14,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"fontSize":"section"} -->
-<h2 class="wp-block-heading has-section-font-size">Asbestprov med hembesök till fast pris</h2>
+<h2 class="wp-block-heading has-section-font-size">Asbestprov med platsbesök till fast pris</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"fs-hem-ingress"} -->
-<p class="fs-hem-ingress">Vi kommer hem till dig, tar provet och låter analysera det på laboratorium. Du får en skriftlig rapport.</p>
+<p class="fs-hem-ingress">Vi kommer till dig, tar provet och låter analysera det på laboratorium. Du får en skriftlig rapport.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -42,7 +42,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fs-hem-priskort__text"} -->
-<p class="fs-hem-priskort__text">Inkl. moms. Hembesök, provtagning, labbanalys och skriftlig rapport. Ett prov ingår.</p>
+<p class="fs-hem-priskort__text">Inkl. moms. Platsbesök, provtagning, labbanalys och skriftlig rapport. Ett prov ingår.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fs-hem-rad"} -->
@@ -51,6 +51,10 @@
 
 <!-- wp:paragraph {"className":"fs-hem-rad"} -->
 <p class="fs-hem-rad">Normal svarstid <strong>3 dagar</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fs-hem-rad"} -->
+<p class="fs-hem-rad">Akut express <strong>samma dag</strong></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
