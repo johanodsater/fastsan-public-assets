@@ -2,13 +2,14 @@
 /**
  * Plugin Name: AIB Robots
  * Description: Generisk robots-hållning för AIB-kundsajter. (1) robots.txt: behåller WP/Rank Math-raderna och lägger till explicita Allow-block för sök-/grounding- och tränings-crawlers samt pekare till /llms.txt (om filen svarar). (2) Tunna arkiv (kategori, tagg, datum, författare) får noindex,follow — de är dubbletter av redaktionella hubbar (t.ex. /sv/category/insikter/ vs /insikter/). Ingen inställning krävs; styr via konstanter AIB_ROBOTS_AI_ALLOW (bool) och AIB_ROBOTS_NOINDEX_ARCHIVES (bool).
- * Version: 1.0.0
+ * Version: 1.1.0
+ * 1.1.0 (C, 2026-10-19): (3) utkastsidor med postmeta _aib_utkast_for far noindex,nofollow och lamnar sitemapen.
  * Author: Ai Brick AB
  */
 
 if (!defined('ABSPATH')) return;
 if (defined('AIB_ROBOTS_LOADED')) return;
-define('AIB_ROBOTS_LOADED', '1.0.0');
+define('AIB_ROBOTS_LOADED', '1.1.0');
 
 // (1) robots.txt — AI-crawler-posture (mall: korkort247.se, seo-audit HR-8).
 add_filter('robots_txt', static function ($output, $public) {
@@ -45,3 +46,27 @@ add_action('wp_head', static function () {
     // Alltid egen tagg: matt 2026-09-06 att Rank Math varken skriver robots eller canonical pa kategorimallen (FSE). Dubblett med samma varde ar ofarlig.
     echo '<meta name="robots" content="noindex, follow" />' . "\n";
 }, 1);
+
+// (3) 1.1.0 — Utkastsidor (block-sanitizer BS-11: bygg pa utkast, byt till live pa agar-GO). En publicerad sida
+// med postmeta _aib_utkast_for = <live-id> ar ett utkast som Johan ska kunna forhandsvisa utan inloggning,
+// men som varken Google eller sitemap ska se. noindex,nofollow via wp_robots + egen tagg (Rank Math skriver
+// ingen robots-tagg pa FSE-mallar, matt 2026-09-06 och 2026-10-19).
+function aib_robots_is_utkast() {
+    if (!is_singular()) return false;
+    return (bool) get_post_meta(get_queried_object_id(), '_aib_utkast_for', true);
+}
+add_filter('wp_robots', static function ($robots) {
+    if (!aib_robots_is_utkast()) return $robots;
+    $robots['noindex'] = true;
+    $robots['nofollow'] = true;
+    unset($robots['max-image-preview']);
+    return $robots;
+}, 20);
+add_action('wp_head', static function () {
+    if (!aib_robots_is_utkast()) return;
+    echo '<meta name="robots" content="noindex, nofollow" />' . "\n";
+}, 1);
+add_filter('rank_math/sitemap/entry', static function ($url, $type, $object) {
+    if ('post' === $type && is_object($object) && !empty($object->ID) && get_post_meta($object->ID, '_aib_utkast_for', true)) return false;
+    return $url;
+}, 20, 3);
