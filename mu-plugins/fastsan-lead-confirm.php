@@ -2,10 +2,11 @@
 /**
  * Plugin Name: Fastsan Lead Confirm (kundens bekräftelseformulär)
  * Description: Renderar kundens bokningsbekräftelse på /bekraftelse/. Läser id/exp/sig ur den signerade länken i Daniels notismejl och POST:ar till /wp-json/fastsan/v1/lead/<id>/confirm (fastsan-lead-pipeline §5). Skapar sidan en gång om den saknas. Alltid noindex, aldrig i sitemap.
- * Version: 2.1.1
+ * Version: 2.1.2
  * Author: C (Claude), Fastsan AB
  * Requires PHP: 8.0
  *
+ * v2.1.2 (2026-12-03, B, agarorder Johan 01:18): ingressen sager "komma till dig" i stallet for "komma hem till dig".
  * v2.1.1 (2026-12-03, B, agarorder Johan 01:12): tacktexten sager "besoket" i stallet for "hembesoket".
  * v2.1.0 (2026-10-19, A, agarorder Johan 23:26): privatperson anger personnummer (kravs, kontrollsiffran provas);
  *   det gar med i Daniels mejl. Faltet forifylls aldrig (sidan visar inte ett sparat personnummer igen).
@@ -159,7 +160,7 @@ function fastsan_lead_confirm_render(): string {
     ob_start();
     ?>
     <div class="fs-confirm" id="fs-confirm">
-        <p class="fs-confirm__lead"><?php echo $first !== '' ? 'Hej ' . esc_html($first) . '! ' : ''; ?>Fyll i uppgifterna så att Daniel kan komma hem till dig och fakturan blir rätt. Det tar under en minut.</p>
+        <p class="fs-confirm__lead"><?php echo $first !== '' ? 'Hej ' . esc_html($first) . '! ' : ''; ?>Fyll i uppgifterna så att Daniel kan komma till dig och fakturan blir rätt. Det tar under en minut.</p>
 
         <div class="fs-confirm__msg" id="fs-confirm-msg" role="status" aria-live="polite" hidden></div>
 
